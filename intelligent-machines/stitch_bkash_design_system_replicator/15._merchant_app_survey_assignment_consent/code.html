@@ -1,0 +1,295 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>15. Merchant App — Survey Consent — bKash</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bkash-pink': '#E2136E',
+        'bkash-magenta': '#D12053',
+        'bkash-crimson': '#9E1638',
+        'bkash-charcoal': '#231F20',
+        'bkash-slate': '#808285',
+        'success': '#008A3E',
+        'on-success': '#070707',
+        'success-container': '#E6F5EC',
+        'on-success-container': '#003919',
+        'error': '#D32F2F',
+        'on-error': '#FFFFFF',
+        'error-container': '#FDECEA',
+        'on-error-container': '#690005',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#5A2E00',
+        'info': '#0284C7',
+        'on-info': '#131313',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#00354F',
+        'light-primary': '#E2136E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FCE8F1',
+        'light-on-primary-container': '#8F0042',
+        'light-secondary': '#D12053',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEBF0',
+        'light-on-secondary-container': '#66002D',
+        'light-background': '#F5F5F5',
+        'light-on-background': '#212121',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#212121',
+        'light-surface-variant': '#F9F9FB',
+        'light-on-surface-variant': '#616161',
+        'light-outline': '#E0E0E0',
+        'light-outline-variant': '#EEEEEE',
+        'light-disabled': '#E5E5E5',
+        'light-on-disabled': '#666666',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        '0': '0px',
+        '1': '4px',
+        '2': '8px',
+        '3': '12px',
+        '4': '16px',
+        '5': '20px',
+        '6': '24px',
+        '8': '32px',
+        '10': '40px',
+        '12': '48px',
+        'screen-x': '16px',
+        'card-pad': '16px',
+        'section-gap': '12px',
+      },
+      fontFamily: {
+        'display': ['"Roboto"', 'sans-serif'],
+        'headline': ['"Roboto"', 'sans-serif'],
+        'title': ['"Roboto"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Roboto"', 'sans-serif'],
+        'caption': ['"Roboto"', 'sans-serif'],
+        'mono': ['"Roboto Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'caption': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'bangla-title': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'bangla-body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '100ms',
+        'balance-reveal': '220ms',
+        'sheet-enter': '250ms',
+        'sheet-exit': '150ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'balance-reveal': '0ms',
+        'sheet-enter': '0ms',
+        'sheet-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'balance-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&amp;family=Roboto+Mono:wght@400;500;600&amp;family=Roboto:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="w-full max-w-[390px] bg-light-background min-h-[884px] flex flex-col shadow-sm" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- bKash Mobile App Header -->
+    <header class="bg-light-primary text-light-on-primary px-4 h-14 flex items-center justify-between sticky top-0 z-20">
+      <div class="flex items-center gap-2.5">
+        <a href="../01._survey_dashboard/code.html" aria-label="Back to Portal" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-light-secondary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <span id="hdr-title" class="font-headline text-title-md">Merchant Survey</span>
+      </div>
+      <div class="flex items-center gap-1 bg-light-surface rounded-full p-0.5 text-label-sm">
+        <button type="button" id="btn-en" onclick="setLang(&#39;en&#39;)" class="px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-semibold">EN</button>
+        <button type="button" id="btn-bn" onclick="setLang(&#39;bn&#39;)" class="px-2.5 py-1 rounded-full text-light-on-surface font-semibold">বাংলা</button>
+      </div>
+    </header>
+
+    <main id="consent-view" class="flex-1 p-4 flex flex-col gap-4">
+      <!-- Assignment Banner -->
+      <section class="bg-light-surface rounded-md border border-light-outline-variant p-4 shadow-sm flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm font-semibold" id="badge-req">Financing Assessment</span>
+          <span class="font-mono text-caption text-light-on-surface-variant">v1.0 • ~4 mins</span>
+        </div>
+        <h1 id="survey-title" class="font-headline text-title-lg text-light-on-surface">Merchant Financing Assessment (Q4 2026)</h1>
+        <p id="merchant-id-line" class="text-label-sm text-light-on-surface-variant">Merchant: Bismillah Enterprise • 01711-234567</p>
+      </section>
+
+      <!-- Purpose & Consent Explanation -->
+      <section class="bg-light-surface rounded-md border border-light-outline-variant p-4 shadow-sm flex flex-col gap-3">
+        <div class="flex items-center gap-2 text-light-on-surface">
+          <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">verified_user</span>
+          <h2 id="consent-heading" class="font-headline text-title-md">Your Consent &amp; Data Privacy</h2>
+        </div>
+        <p id="consent-p1" class="text-body-md text-light-on-surface leading-relaxed">
+          bKash is conducting a short business survey to understand your shop operations and eligibility for future merchant financing offers.
+        </p>
+        <ul class="flex flex-col gap-2 text-body-md text-light-on-surface-variant">
+          <li class="flex items-start gap-2">
+            <span class="material-symbols-outlined text-[18px] text-success shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+            <span id="bullet-1">Your answers are confidential and used only for financing assessment.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="material-symbols-outlined text-[18px] text-success shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+            <span id="bullet-2">Participation is completely voluntary. Declining will never affect your bKash Merchant account or score.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="material-symbols-outlined text-[18px] text-success shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+            <span id="bullet-3">13 short business questions. You can save progress and resume anytime.</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Equal-Clarity Consent Actions -->
+      <section class="mt-auto flex flex-col gap-3 pt-2">
+        <a href="../16._merchant_app_survey_questionnaire/code.html" onclick="recordConsent(true)" class="h-12 w-full rounded bg-light-primary text-light-on-primary text-label-lg flex items-center justify-center gap-2 hover:bg-light-secondary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+          <span id="btn-agree">I Agree &amp; Start Survey</span>
+        </a>
+        <button type="button" onclick="recordConsent(false)" class="h-12 w-full rounded border border-light-outline bg-light-surface text-light-on-surface text-label-lg flex items-center justify-center gap-2 hover:bg-light-surface-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          <span id="btn-decline">I Do Not Agree</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- Refusal Recorded State -->
+    <main id="refusal-view" class="hidden flex-1 p-4 flex flex-col justify-center gap-4">
+      <section class="bg-light-surface rounded-md border border-light-outline-variant p-5 shadow-sm flex flex-col items-center text-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-info-container text-on-info-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">shield</span>
+        </div>
+        <h2 id="refuse-title" class="font-headline text-title-lg text-light-on-surface">Consent Declined</h2>
+        <p id="refuse-body" class="text-body-md text-light-on-surface-variant">
+          Your choice has been recorded. No survey questions will be asked, and there is zero penalty to your bKash Merchant account or credit standing.
+        </p>
+        <p class="font-mono text-caption text-light-on-surface-variant" id="refuse-ts">Recorded at: --</p>
+        <a href="../01._survey_dashboard/code.html" class="mt-2 h-11 w-full rounded bg-light-primary text-light-on-primary text-label-lg flex items-center justify-center">
+          <span id="btn-exit">Back to Merchant Home</span>
+        </a>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const copy = {
+      en: {
+        hdrTitle: 'Merchant Survey',
+        badgeReq: 'Financing Assessment',
+        surveyTitle: 'Merchant Financing Assessment (Q4 2026)',
+        consentHeading: 'Your Consent & Data Privacy',
+        consentP1: 'bKash is conducting a short business survey to understand your shop operations and eligibility for future merchant financing offers.',
+        bullet1: 'Your answers are confidential and used only for financing assessment.',
+        bullet2: 'Participation is completely voluntary. Declining will never affect your bKash Merchant account or score.',
+        bullet3: '13 short business questions. You can save progress and resume anytime.',
+        btnAgree: 'I Agree & Start Survey',
+        btnDecline: 'I Do Not Agree',
+        refuseTitle: 'Consent Declined',
+        refuseBody: 'Your choice has been recorded. No survey questions will be asked, and there is zero penalty to your bKash Merchant account or credit standing.',
+        btnExit: 'Back to Merchant Home'
+      },
+      bn: {
+        hdrTitle: 'মার্চেন্ট সার্ভে',
+        badgeReq: 'ফাইন্যান্সিং মূল্যায়ন',
+        surveyTitle: 'মার্চেন্ট ফাইন্যান্সিং মূল্যায়ন (Q4 2026)',
+        consentHeading: 'আপনার সম্মতি ও তথ্যের সুরক্ষা',
+        consentP1: 'আপনার ব্যবসার ধরন এবং ভবিষ্যৎ মার্চেন্ট ফাইন্যান্সিং সুবিধার যোগ্যতা বুঝতে বিকাশ একটি সংক্ষিপ্ত সার্ভে পরিচালনা করছে।',
+        bullet1: 'আপনার উত্তরগুলো গোপন থাকবে এবং শুধুমাত্র ফাইন্যান্সিং মূল্যায়নে ব্যবহৃত হবে।',
+        bullet2: 'অংশগ্রহণ সম্পূর্ণ ঐচ্ছিক। অসম্মতি দিলে আপনার বিকাশ মার্চেন্ট অ্যাকাউন্ট বা স্কোরে কোনো প্রভাব পড়বে না।',
+        bullet3: '১৩টি সংক্ষিপ্ত প্রশ্ন। আপনি যেকোনো সময় তথ্য সংরক্ষণ করে পরে আবার শুরু করতে পারবেন।',
+        btnAgree: 'আমি সম্মত এবং সার্ভে শুরু করুন',
+        btnDecline: 'আমি সম্মত নই',
+        refuseTitle: 'অসম্মতি সংরক্ষিত হয়েছে',
+        refuseBody: 'আপনার সিদ্ধান্ত সংরক্ষণ করা হয়েছে। কোনো প্রশ্ন করা হবে না এবং আপনার বিকাশ অ্যাকাউন্টে কোনো নেতিবাচক প্রভাব পড়বে না।',
+        btnExit: 'মার্চেন্ট হোমে ফিরে যান'
+      }
+    };
+
+    function setLang(lang) {
+      const t = copy[lang] || copy.en;
+      document.getElementById('hdr-title').textContent = t.hdrTitle;
+      document.getElementById('badge-req').textContent = t.badgeReq;
+      document.getElementById('survey-title').textContent = t.surveyTitle;
+      document.getElementById('consent-heading').textContent = t.consentHeading;
+      document.getElementById('consent-p1').textContent = t.consentP1;
+      document.getElementById('bullet-1').textContent = t.bullet1;
+      document.getElementById('bullet-2').textContent = t.bullet2;
+      document.getElementById('bullet-3').textContent = t.bullet3;
+      document.getElementById('btn-agree').textContent = t.btnAgree;
+      document.getElementById('btn-decline').textContent = t.btnDecline;
+      document.getElementById('refuse-title').textContent = t.refuseTitle;
+      document.getElementById('refuse-body').textContent = t.refuseBody;
+      document.getElementById('btn-exit').textContent = t.btnExit;
+
+      const btnEn = document.getElementById('btn-en');
+      const btnBn = document.getElementById('btn-bn');
+      if (lang === 'bn') {
+        btnBn.className = 'px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-semibold';
+        btnEn.className = 'px-2.5 py-1 rounded-full text-light-on-surface font-semibold';
+      } else {
+        btnEn.className = 'px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-semibold';
+        btnBn.className = 'px-2.5 py-1 rounded-full text-light-on-surface font-semibold';
+      }
+      try {
+        const s = JSON.parse(localStorage.getItem('bkash_survey_store_v1') || '{}');
+        s.lang = lang;
+        localStorage.setItem('bkash_survey_store_v1', JSON.stringify(s));
+      } catch (e) {}
+    }
+
+    function recordConsent(agreed) {
+      const ts = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ', 14 Nov 2026';
+      try {
+        const s = JSON.parse(localStorage.getItem('bkash_survey_store_v1') || '{}');
+        s.consentGranted = agreed;
+        s.consentTimestamp = ts;
+        localStorage.setItem('bkash_survey_store_v1', JSON.stringify(s));
+      } catch (e) {}
+      if (!agreed) {
+        document.getElementById('consent-view').classList.add('hidden');
+        document.getElementById('refusal-view').classList.remove('hidden');
+        document.getElementById('refuse-ts').textContent = 'Recorded at: ' + ts;
+      }
+    }
+  </script>
+
+
+</body></html>

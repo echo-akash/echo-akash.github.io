@@ -1,0 +1,352 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>16. Merchant App — Survey Questionnaire — bKash</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bkash-pink': '#E2136E',
+        'bkash-magenta': '#D12053',
+        'bkash-crimson': '#9E1638',
+        'bkash-charcoal': '#231F20',
+        'bkash-slate': '#808285',
+        'success': '#008A3E',
+        'on-success': '#070707',
+        'success-container': '#E6F5EC',
+        'on-success-container': '#003919',
+        'error': '#D32F2F',
+        'on-error': '#FFFFFF',
+        'error-container': '#FDECEA',
+        'on-error-container': '#690005',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#5A2E00',
+        'info': '#0284C7',
+        'on-info': '#131313',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#00354F',
+        'light-primary': '#E2136E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FCE8F1',
+        'light-on-primary-container': '#8F0042',
+        'light-secondary': '#D12053',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEBF0',
+        'light-on-secondary-container': '#66002D',
+        'light-background': '#F5F5F5',
+        'light-on-background': '#212121',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#212121',
+        'light-surface-variant': '#F9F9FB',
+        'light-on-surface-variant': '#616161',
+        'light-outline': '#E0E0E0',
+        'light-outline-variant': '#EEEEEE',
+        'light-disabled': '#E5E5E5',
+        'light-on-disabled': '#666666',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        '0': '0px',
+        '1': '4px',
+        '2': '8px',
+        '3': '12px',
+        '4': '16px',
+        '5': '20px',
+        '6': '24px',
+        '8': '32px',
+        '10': '40px',
+        '12': '48px',
+        'screen-x': '16px',
+        'card-pad': '16px',
+        'section-gap': '12px',
+      },
+      fontFamily: {
+        'display': ['"Roboto"', 'sans-serif'],
+        'headline': ['"Roboto"', 'sans-serif'],
+        'title': ['"Roboto"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Roboto"', 'sans-serif'],
+        'caption': ['"Roboto"', 'sans-serif'],
+        'mono': ['"Roboto Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'caption': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'bangla-title': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'bangla-body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '100ms',
+        'balance-reveal': '220ms',
+        'sheet-enter': '250ms',
+        'sheet-exit': '150ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'balance-reveal': '0ms',
+        'sheet-enter': '0ms',
+        'sheet-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'balance-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&amp;family=Roboto+Mono:wght@400;500;600&amp;family=Roboto:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="w-full max-w-[390px] bg-light-background min-h-[884px] flex flex-col shadow-sm" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- bKash Mobile App Header -->
+    <header class="bg-light-primary text-light-on-primary px-4 h-14 flex items-center justify-between sticky top-0 z-20">
+      <div class="flex items-center gap-2.5">
+        <a href="../15._merchant_app_survey_assignment_consent/code.html" aria-label="Back to Consent" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-light-secondary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <span id="hdr-title" class="font-headline text-title-md">Business Questions</span>
+      </div>
+      <div class="flex items-center gap-1 bg-light-surface rounded-full p-0.5 text-label-sm">
+        <button type="button" id="btn-en" onclick="setLang(&#39;en&#39;)" class="px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-semibold">EN</button>
+        <button type="button" id="btn-bn" onclick="setLang(&#39;bn&#39;)" class="px-2.5 py-1 rounded-full text-light-on-surface font-semibold">বাংলা</button>
+      </div>
+    </header>
+
+    <!-- Progress Strip -->
+    <div class="bg-light-surface border-b border-light-outline px-4 py-3 flex flex-col gap-1.5">
+      <div class="flex items-center justify-between text-label-sm">
+        <span id="progress-label" class="text-light-on-surface font-semibold">Merchant-Owned Questions (13)</span>
+        <span class="font-mono text-light-on-primary-container font-semibold">v1.0</span>
+      </div>
+      <div class="w-full h-1.5 rounded-full bg-light-surface-variant overflow-hidden">
+        <div id="progress-bar" class="h-full bg-light-primary rounded-full" style="width: 75%;"></div>
+      </div>
+    </div>
+
+    <main id="form-view" class="flex-1 p-4 flex flex-col gap-3">
+      <!-- Q1: Business Category -->
+      <section class="bg-light-surface rounded-md border border-light-outline-variant p-4 flex flex-col gap-2">
+        <label class="text-label-lg text-light-on-surface" id="q1-label">1. Primary Business Category</label>
+        <select class="h-11 rounded border border-light-outline bg-light-surface text-body-md text-light-on-surface px-3">
+          <option value="grocery">Grocery / Mudir Dokan</option>
+          <option value="pharmacy">Pharmacy / Healthcare</option>
+          <option value="electronics">Mobile &amp; Electronics</option>
+          <option value="apparel">Apparel &amp; Tailoring</option>
+        </select>
+      </section>
+
+      <!-- Q2: Years in Operation -->
+      <section class="bg-light-surface rounded-md border border-light-outline-variant p-4 flex flex-col gap-2">
+        <label class="text-label-lg text-light-on-surface" id="q2-label">2. Years in Operation</label>
+        <input type="number" min="0" max="50" value="4" class="h-11 rounded border border-light-outline bg-light-surface text-body-md text-light-on-surface px-3 tabular-nums">
+      </section>
+
+      <!-- Q3: Shop Ownership (Conditional Trigger) -->
+      <section class="bg-light-surface rounded-md border border-light-outline-variant p-4 flex flex-col gap-2.5">
+        <p class="text-label-lg text-light-on-surface" id="q3-label">3. Shop Premises Ownership</p>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="flex items-center gap-2 p-2.5 rounded border border-light-outline cursor-pointer">
+            <input type="radio" name="ownership" value="owned" onchange="toggleRent(false)" class="text-light-primary focus:ring-light-primary">
+            <span class="text-body-md" id="opt-owned">Owned</span>
+          </label>
+          <label class="flex items-center gap-2 p-2.5 rounded border border-light-primary bg-light-primary-container cursor-pointer">
+            <input type="radio" name="ownership" value="rented" checked onchange="toggleRent(true)" class="text-light-primary focus:ring-light-primary">
+            <span class="text-body-md font-semibold text-light-on-primary-container" id="opt-rented">Rented</span>
+          </label>
+        </div>
+
+        <!-- Conditional Q4: Monthly Rent -->
+        <div id="rent-field" class="pt-2 border-t border-light-outline-variant flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <label class="text-label-sm text-light-on-surface font-semibold" id="q4-label">4. Monthly Shop Rent (৳)</label>
+            <span class="px-2 py-0.5 rounded bg-info-container text-on-info-container text-caption">Conditional</span>
+          </div>
+          <input type="number" value="18000" class="h-11 rounded border border-light-outline bg-light-surface text-body-md text-light-on-surface px-3 tabular-nums">
+        </div>
+      </section>
+
+      <!-- Q5: Average Daily Sales -->
+      <section class="bg-light-surface rounded-md border border-light-outline-variant p-4 flex flex-col gap-2">
+        <label class="text-label-lg text-light-on-surface" id="q5-label">5. Average Daily Sales (৳)</label>
+        <input type="number" value="24500" class="h-11 rounded border border-light-outline bg-light-surface text-body-md text-light-on-surface px-3 tabular-nums">
+      </section>
+
+      <!-- Q6-Q10 Compact Business Snapshot -->
+      <section class="bg-light-surface rounded-md border border-light-outline-variant p-4 flex flex-col gap-3">
+        <p class="text-label-sm text-light-on-surface-variant font-semibold">Questions 6–10: Operations &amp; Records</p>
+        <div class="flex flex-col gap-2">
+          <label class="text-body-md text-light-on-surface">6. Number of Full-Time Staff</label>
+          <input type="number" value="2" class="h-10 rounded border border-light-outline px-3 text-body-md tabular-nums">
+        </div>
+        <div class="flex flex-col gap-2">
+          <label class="text-body-md text-light-on-surface">7. Monthly Electricity &amp; Utility Expense (৳)</label>
+          <input type="number" value="3200" class="h-10 rounded border border-light-outline px-3 text-body-md tabular-nums">
+        </div>
+        <div class="flex flex-col gap-2">
+          <label class="text-body-md text-light-on-surface">8. Daily Record-Keeping Method</label>
+          <select class="h-10 rounded border border-light-outline px-3 text-body-md">
+            <option>Paper Khata + bKash App History</option>
+            <option>Digital POS / Tally App</option>
+            <option>No Formal Records</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-2">
+          <label class="text-body-md text-light-on-surface">9. Primary Supplier Payment Method</label>
+          <select class="h-10 rounded border border-light-outline px-3 text-body-md">
+            <option>bKash Merchant / Agent + Cash</option>
+            <option>Cash Only</option>
+            <option>Bank Transfer</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-2">
+          <label class="text-body-md text-light-on-surface">10. Active Trade License Available?</label>
+          <select class="h-10 rounded border border-light-outline px-3 text-body-md">
+            <option>Yes — Renewed for 2026</option>
+            <option>Renewal in Progress</option>
+            <option>No</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Q11-Q13: Existing Loans (Conditional Repeatable Group) -->
+      <section class="bg-light-surface rounded-md border border-light-outline-variant p-4 flex flex-col gap-3">
+        <p class="text-label-lg text-light-on-surface" id="q11-label">11. Do you have any active business loans?</p>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="flex items-center gap-2 p-2.5 rounded border border-light-primary bg-light-primary-container cursor-pointer">
+            <input type="radio" name="has_loans" value="yes" checked onchange="toggleLoans(true)" class="text-light-primary focus:ring-light-primary">
+            <span class="text-body-md font-semibold text-light-on-primary-container">Yes</span>
+          </label>
+          <label class="flex items-center gap-2 p-2.5 rounded border border-light-outline cursor-pointer">
+            <input type="radio" name="has_loans" value="no" onchange="toggleLoans(false)" class="text-light-primary focus:ring-light-primary">
+            <span class="text-body-md">No</span>
+          </label>
+        </div>
+
+        <div id="loans-group" class="flex flex-col gap-2.5 pt-2 border-t border-light-outline-variant">
+          <div class="flex items-center justify-between">
+            <span class="text-label-sm font-semibold text-light-on-surface">12. Existing Loan Details (Repeatable)</span>
+            <button type="button" onclick="addLoanRow()" class="text-label-sm text-light-primary font-semibold inline-flex items-center gap-1">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+              <span>Add Loan</span>
+            </button>
+          </div>
+          <div id="loans-list" class="flex flex-col gap-2">
+            <div class="p-3 rounded bg-light-surface-variant border border-light-outline-variant flex flex-col gap-2">
+              <p class="text-caption font-semibold text-light-on-surface-variant">Loan #1</p>
+              <input type="text" value="BRAC Microfinance" placeholder="Lender Name" class="h-9 rounded border border-light-outline px-2.5 text-body-md bg-light-surface">
+              <input type="number" value="8500" placeholder="Monthly Installment (৳)" class="h-9 rounded border border-light-outline px-2.5 text-body-md bg-light-surface tabular-nums">
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2 pt-2 border-t border-light-outline-variant">
+          <label class="text-body-md text-light-on-surface">13. Preferred Financing Purpose</label>
+          <select class="h-10 rounded border border-light-outline px-3 text-body-md">
+            <option>Inventory Restocking</option>
+            <option>Shop Renovation / Equipment</option>
+            <option>Seasonal Working Capital</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Action Footer -->
+      <div class="flex items-center gap-3 pt-2 pb-6">
+        <button type="button" onclick="saveProgress()" class="h-12 flex-1 rounded border border-light-outline bg-light-surface text-light-on-surface text-label-lg hover:bg-light-surface-variant">Save Progress</button>
+        <button type="button" onclick="submitSurvey()" class="h-12 flex-1 rounded bg-light-primary text-light-on-primary text-label-lg hover:bg-light-secondary">Review &amp; Submit</button>
+      </div>
+      <p id="save-toast" class="hidden text-center text-label-sm text-on-success-container bg-success-container py-2 px-3 rounded">Progress saved locally.</p>
+    </main>
+
+    <!-- Submitted Confirmation State -->
+    <main id="submitted-view" class="hidden flex-1 p-4 flex flex-col justify-center gap-4">
+      <section class="bg-light-surface rounded-md border border-light-outline-variant p-5 shadow-sm flex flex-col items-center text-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-success-container text-on-success-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[26px]" aria-hidden="true">task_alt</span>
+        </div>
+        <h2 class="font-headline text-title-lg text-light-on-surface">Survey Submitted</h2>
+        <p class="text-body-md text-light-on-surface-variant">Thank you! All 13 merchant responses for <span class="font-mono">v1.0</span> have been recorded securely.</p>
+        <a href="../01._survey_dashboard/code.html" class="mt-2 h-11 w-full rounded bg-light-primary text-light-on-primary text-label-lg flex items-center justify-center">Done</a>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    let loanCount = 1;
+    function toggleRent(show) {
+      document.getElementById('rent-field').classList.toggle('hidden', !show);
+    }
+    function toggleLoans(show) {
+      document.getElementById('loans-group').classList.toggle('hidden', !show);
+    }
+    function addLoanRow() {
+      loanCount += 1;
+      const div = document.createElement('div');
+      div.className = 'p-3 rounded bg-light-surface-variant border border-light-outline-variant flex flex-col gap-2';
+      div.innerHTML = `<p class="text-caption font-semibold text-light-on-surface-variant">Loan #${loanCount}</p>
+        <input type="text" placeholder="Lender Name" class="h-9 rounded border border-light-outline px-2.5 text-body-md bg-light-surface">
+        <input type="number" placeholder="Monthly Installment (৳)" class="h-9 rounded border border-light-outline px-2.5 text-body-md bg-light-surface tabular-nums">`;
+      document.getElementById('loans-list').appendChild(div);
+    }
+    function saveProgress() {
+      try {
+        const s = JSON.parse(localStorage.getItem('bkash_survey_store_v1') || '{}');
+        s.merchantDraftSaved = true;
+        localStorage.setItem('bkash_survey_store_v1', JSON.stringify(s));
+      } catch (e) {}
+      document.getElementById('save-toast').classList.remove('hidden');
+    }
+    function submitSurvey() {
+      try {
+        const s = JSON.parse(localStorage.getItem('bkash_survey_store_v1') || '{}');
+        s.merchantSubmitted = true;
+        localStorage.setItem('bkash_survey_store_v1', JSON.stringify(s));
+      } catch (e) {}
+      document.getElementById('form-view').classList.add('hidden');
+      document.getElementById('submitted-view').classList.remove('hidden');
+    }
+    function setLang(lang) {
+      const bn = lang === 'bn';
+      document.getElementById('hdr-title').textContent = bn ? 'ব্যবসায়িক প্রশ্নাবলী' : 'Business Questions';
+      document.getElementById('progress-label').textContent = bn ? 'মার্চেন্ট প্রশ্ন (১৩টি)' : 'Merchant-Owned Questions (13)';
+      document.getElementById('q1-label').textContent = bn ? '১. ব্যবসার প্রধান ধরন' : '1. Primary Business Category';
+      document.getElementById('q2-label').textContent = bn ? '২. ব্যবসার বয়স (বছর)' : '2. Years in Operation';
+      document.getElementById('q3-label').textContent = bn ? '৩. দোকানের মালিকানা' : '3. Shop Premises Ownership';
+      document.getElementById('q4-label').textContent = bn ? '৪. মাসিক দোকান ভাড়া (৳)' : '4. Monthly Shop Rent (৳)';
+      document.getElementById('q5-label').textContent = bn ? '৫. গড় দৈনিক বিক্রি (৳)' : '5. Average Daily Sales (৳)';
+      document.getElementById('btn-bn').className = bn ? 'px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-semibold' : 'px-2.5 py-1 rounded-full text-light-on-surface font-semibold';
+      document.getElementById('btn-en').className = !bn ? 'px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-semibold' : 'px-2.5 py-1 rounded-full text-light-on-surface font-semibold';
+    }
+  </script>
+
+
+</body></html>

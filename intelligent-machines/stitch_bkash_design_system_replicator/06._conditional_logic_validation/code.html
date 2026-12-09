@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>06. Conditional Logic &amp; Validation — bKash Survey Management</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bkash-pink': '#E2136E',
+        'bkash-magenta': '#D12053',
+        'bkash-crimson': '#9E1638',
+        'bkash-charcoal': '#231F20',
+        'bkash-slate': '#808285',
+        'success': '#008A3E',
+        'on-success': '#070707',
+        'success-container': '#E6F5EC',
+        'on-success-container': '#003919',
+        'error': '#D32F2F',
+        'on-error': '#FFFFFF',
+        'error-container': '#FDECEA',
+        'on-error-container': '#690005',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#5A2E00',
+        'info': '#0284C7',
+        'on-info': '#131313',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#00354F',
+        'light-primary': '#E2136E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FCE8F1',
+        'light-on-primary-container': '#8F0042',
+        'light-secondary': '#D12053',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEBF0',
+        'light-on-secondary-container': '#66002D',
+        'light-background': '#F5F5F5',
+        'light-on-background': '#212121',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#212121',
+        'light-surface-variant': '#F9F9FB',
+        'light-on-surface-variant': '#616161',
+        'light-outline': '#E0E0E0',
+        'light-outline-variant': '#EEEEEE',
+        'light-disabled': '#E5E5E5',
+        'light-on-disabled': '#666666',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        '0': '0px',
+        '1': '4px',
+        '2': '8px',
+        '3': '12px',
+        '4': '16px',
+        '5': '20px',
+        '6': '24px',
+        '8': '32px',
+        '10': '40px',
+        '12': '48px',
+        'screen-x': '16px',
+        'card-pad': '16px',
+        'section-gap': '12px',
+      },
+      fontFamily: {
+        'display': ['"Roboto"', 'sans-serif'],
+        'headline': ['"Roboto"', 'sans-serif'],
+        'title': ['"Roboto"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Roboto"', 'sans-serif'],
+        'caption': ['"Roboto"', 'sans-serif'],
+        'mono': ['"Roboto Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'caption': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'bangla-title': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'bangla-body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '100ms',
+        'balance-reveal': '220ms',
+        'sheet-enter': '250ms',
+        'sheet-exit': '150ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'balance-reveal': '0ms',
+        'sheet-enter': '0ms',
+        'sheet-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'balance-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&amp;family=Roboto+Mono:wght@400;500;600&amp;family=Roboto:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <header class="bg-light-surface border-b border-light-outline px-6 h-16 flex items-center justify-between sticky top-0 z-30">
+    <div class="flex items-center gap-4">
+      <a href="../01._survey_dashboard/code.html" class="flex items-center gap-3">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iODAwIiB3aWR0aD0iMTIwMCIgdmVyc2lvbj0iMS4xIiBpZD0iTGF5ZXJfMSIgdmlld0JveD0iLTM3LjA2MzUgLTM5LjE4MjUgMzIxLjIxNyAyMzUuMDk1Ij48ZGVmcyBpZD0iZGVmczE1NyI+PHN0eWxlIGlkPSJzdHlsZTE1NSI+LmNscy0xe2ZpbGw6I2QxMjA1M30uY2xzLTJ7ZmlsbDojZTIxMzZlfS5jbHMtM3tmaWxsOiM5ZTE2Mzh9LmNscy00e2ZpbGw6IzIzMWYyMH0uY2xzLTV7ZmlsbDojODA4Mjg1fTwvc3R5bGU+PC9kZWZzPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKC4wMSkiIGlkPSJwb2x5Z29uMTYxIiBjbGFzcz0iY2xzLTEiIGQ9Ik0yMjMuNjUgNjIuNDVsLTUzLjAzLTguMzEgNy4wMyAzMS42eiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKC4wMSkiIGlkPSJwb2x5Z29uMTYzIiBjbGFzcz0iY2xzLTIiIGQ9Ik0yMjMuNjUgNjIuNDVMMTgzLjY5IDYuOTNsLTEzLjA2IDQ3LjIyeiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKC4wMSkiIGlkPSJwb2x5Z29uMTY1IiBjbGFzcz0iY2xzLTEiIGQ9Ik0xNjkuMzkgNTMuNTFMMTI3LjUyIDBsNTQuODMgNi41NXoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSguMDEpIiBpZD0icG9seWdvbjE2NyIgY2xhc3M9ImNscy0zIiBkPSJNMTUwLjMyIDMxLjE1TDEyNy4wNyA5LjI0aDYuMTJ6Ii8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLjAxKSIgaWQ9InBvbHlnb24xNjkiIGNsYXNzPSJjbHMtMSIgZD0iTTIzNC45NiAzNS40NmwtOS44NCAyNi42OS0xNS45NS0yMi4wNnoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSguMDEpIiBpZD0icG9seWdvbjE3MSIgY2xhc3M9ImNscy0yIiBkPSJNMTgzLjg0IDg0LjE0bDM4LjYxLTE1LjUxIDEuNjItNC45M3oiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSguMDEpIiBpZD0icG9seWdvbjE3MyIgY2xhc3M9ImNscy0zIiBkPSJNMTUyLjk2IDExMy40MWwxNi41NC01OC4wMiA4LjM5IDM3Ljc1eiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKC4wMSkiIGlkPSJwb2x5Z29uMTc1IiBjbGFzcz0iY2xzLTIiIGQ9Ik0yMzYuNSAzNS42N2wtNC4wNiAxMS4wMiAxNC42NC0uMjR6Ii8+PHBhdGggaWQ9InBhdGgxNzciIGQ9Ik0uMDEgNDAuMDljLjcxLjA2IDEuNDMuMTkgMi4xOS4xOXMxLjM4LS4xMyAyLjE5LS4xOXYyMy40N2MyLjMxLTMuOTMgNS4yMi02LjUyIDkuNS02LjUyIDcuNzQgMCAxMS4wNiA3LjY2IDExLjA2IDE0LjcgMCA4LjQzLTQuNSAxNi41LTEyLjM5IDE2LjVhOC42NiA4LjY2IDAgMDEtNy43Ny00LjQ3Yy0xLjMyIDEuMTYtMi40OSAyLjU1LTMuNzQgMy44MWgtMXptNC4yOCAzNC41MmMwIDYuODQgMi45IDExLjYxIDcuNjcgMTEuNjEgNi4xOSAwIDguMTgtOC4zMiA4LjE4LTE0LjIyIDAtNi44NS0yLjI2LTEyLjI0LTcuNjItMTIuMy02LjI2LS4wNS04LjIzIDcuMzYtOC4yMyAxNC45MiIgY2xhc3M9ImNscy0yIi8+PHBhdGggaWQ9InBhdGgxNzkiIGQ9Ik00NS4xNCA1NS4yN2wtNC42NiA2YzQuMzggNi40IDguOTIgMTIuNjcgMTMuMzIgMTkuMTVsNC40NCA3di4zNWMtMS4wOS0uMDctMi4wOC0uMjEtMy0uMjEtLjkyIDAtMi4wOC4xNC0zLjA2LjIxLTEuMjEtMi4yNC0yLjQxLTQuMzEtMy43OC02LjM0bC0xMi0xNy43NWMtLjI3LS4yOC0uOTItLjUtLjkyLS4yMXYyNC4zYy0uODgtLjA3LTEuNjUtLjIxLTIuNDEtLjIxLS43NiAwLTEuNjQuMTQtMi40MS4yMVY0MC4wOWMuNzcuMDYgMS42LjIxIDIuNDEuMjFzMS41My0uMTUgMi40MS0uMjF2MjEuNTJjMCAuNDIuODIuMTQgMS4zNi0uNDJhMzcuMSAzNy4xIDAgMDAyLjkyLTMuNDJsMTMuNDktMTcuN2MuNzEuMDYgMS40Mi4yMSAyLjE5LjIxczEuMzYtLjE1IDIuMTQtLjIxeiIgY2xhc3M9ImNscy00Ii8+PHBhdGggaWQ9InBhdGgxODEiIGQ9Ik04MS40MyA4Mi40YzAgMi40OC0uMTYgMy43NCAzLjA3IDIuOTJ2MS4zOWE4Ljg3IDguODcgMCAwMS0xLjY1LjYzYy0yLjg1LjU3LTUuMjEuMDYtNS42NS0zLjY3bC0uNDkuNTVhMTAuMTcgMTAuMTcgMCAwMS04LjEyIDRjLTMuODggMC03LjI4LTMuMDYtNy4yOC03Ljc1IDAtNy4yMyA1LTguMTggMTAuMTMtOS4xMyA0LjM0LS44MiA1LjgyLTEuMiA1LjgyLTQuMjUgMC00LjctMi4zLTcuNDItNi40MS03LjQyYTYuODUgNi44NSAwIDAwLTYuNTIgNC4zN2gtLjZ2LTMuNTJhMTQuMiAxNC4yIDAgMDE4Ljg3LTMuNDhjNS43NSAwIDguODggMy40OCA4Ljg4IDEwLjY1em0tNC4zOC0xMC40N2wtMS45My40NGMtMy43My44Mi05LjMyIDEuNDUtOS4zMiA3LjI0IDAgNCAyIDYgNS4zNiA2YTYuODMgNi44MyAwIDAwNC40NC0yLjQ0Yy40LS40NiAxLjUtMS41NCAxLjUtMnoiIGNsYXNzPSJjbHMtNCIvPjxwYXRoIGlkPSJwYXRoMTgzIiBkPSJNOTEuMiA4MS41NmMxLjMgMi40OSAzLjcyIDQuNzIgNi4zIDQuNzJhNS42NyA1LjY3IDAgMDA1LjM4LTUuNzhjMC04LjU2LTEyLjk1LTMtMTIuOTUtMTQuMDggMC02LjA4IDQtOS4zNyA4LjkzLTkuMzdhMTEuNTcgMTEuNTcgMCAwMTYuMiAxLjY0IDMyLjc5IDMyLjc5IDAgMDAtMS4zIDQuNWgtLjVjLS43Mi0yLjA5LTIuNjMtNC4xOS00LjY2LTQuMTktMi43NCAwLTUgMS44NS01IDUuMjggMCA4LjExIDEyLjk1IDMuNzkgMTIuOTUgMTMuOTQgMCA2Ljc5LTUuMjYgMTAtMTAuMSAxMGExMi43MyAxMi43MyAwIDAxLTYuODQtMiAzNC40MiAzNC40MiAwIDAwMS4xNS00LjY1eiIgY2xhc3M9ImNscy00Ii8+PHBhdGggaWQ9InBhdGgxODUiIGQ9Ik0xMTMuOTMgNDAuMDljLjczLjA2IDEuNDQuMTkgMi4yLjE5Ljc2IDAgMS4zOC0uMTMgMi4yLS4xOXYyMy4wOWMxLjkyLTMuODcgNC45My02LjE0IDguODMtNi4xNCA2LjM2IDAgOC44MyA0LjM2IDguODMgMTIuMzZ2MTguMzdjLS44My0uMDctMS40Ny0uMTktMi4yLS4xOS0uNzMgMC0xLjQ4LjEzLTIuMi4xOVY3MC44NWMwLTctMS40MS0xMC41My02LjA4LTEwLjUzLTQuOTQgMC03LjE4IDMuNTYtNy4xOCAxMC4xNXYxNy4zYy0uODItLjA3LTEuNDctLjE5LTIuMi0uMTktLjczIDAtMS40Ni4xMy0yLjIuMTl6IiBjbGFzcz0iY2xzLTQiLz48cGF0aCBpZD0icGF0aDE4NyIgZD0iTTcuOTggMTUwLjk2bC0uMTktMS41OWgtLjA4YTQuNyA0LjcgMCAwMS0zLjg1IDEuODdBMy41OSAzLjU5IDAgMDEwIDE0Ny42MmMwLTMgMi43MS00LjcxIDcuNTgtNC42OXYtLjI2YTIuNTkgMi41OSAwIDAwLTIuODUtMi45IDYuMjggNi4yOCAwIDAwLTMuMjguOTRsLS41Mi0xLjUyYTcuODcgNy44NyAwIDAxNC4xNC0xLjEyYzMuODYgMCA0LjggMi42MyA0LjggNS4xNXY0LjcyYTE3LjM4IDE3LjM4IDAgMDAuMjEgM3ptLS4zOC02LjQzYy0yLjUtLjA1LTUuMzQuMzktNS4zNCAyLjg0YTIgMiAwIDAwMi4xNiAyLjE5IDMuMTQgMy4xNCAwIDAwMy0yLjExIDIuNDYgMi40NiAwIDAwLjEzLS43M3oiIGNsYXNzPSJjbHMtNSIvPjxwYXRoIGlkPSJwYXRoMTg5IiBkPSJNMTkuMTUgMTMzLjY0YTIyIDIyIDAgMDE0LjE0LS4zNmMyLjI2IDAgMy43My4zOSA0LjgyIDEuMjhhMy42OCAzLjY4IDAgMDExLjQ2IDMuMSA0LjE3IDQuMTcgMCAwMS0zIDMuODZ2LjA1YTQuNTMgNC41MyAwIDAxMy42MiA0LjQgNC43MyA0LjczIDAgMDEtMS40OCAzLjUyYy0xLjIzIDEuMTItMy4yMSAxLjY0LTYuMDcgMS42NGEyNi4yOCAyNi4yOCAwIDAxLTMuNTItLjIxem0yLjI3IDcuMTloMi4wNWMyLjQgMCAzLjgxLTEuMjUgMy44MS0yLjk0IDAtMi4wNi0xLjU2LTIuODctMy44Ni0yLjg3YTkuNDQgOS40NCAwIDAwLTIgLjE2em0wIDguNDJhMTIuNDcgMTIuNDcgMCAwMDEuOS4xYzIuMzQgMCA0LjUxLS44NiA0LjUxLTMuNDEgMC0yLjQtMi4wNi0zLjM5LTQuNTQtMy4zOWgtMS44N3oiIGNsYXNzPSJjbHMtNSIvPjxwYXRoIGlkPSJwYXRoMTkxIiBkPSJNMzMuMjcgMTMzLjY0YTIzLjY4IDIzLjY4IDAgMDE0LjMzLS4zN2MyLjQyIDAgNCAuNDQgNS4wOCAxLjQ0YTQuMzYgNC4zNiAwIDAxMS4zOCAzLjMzIDQuNjEgNC42MSAwIDAxLTMuMzEgNC40OHYuMDhjMS4zNS40NyAyLjE2IDEuNzIgMi41NyAzLjU1YTI3LjggMjcuOCAwIDAwMS4zNiA0LjgyaC0yLjMyYTIyLjkyIDIyLjkyIDAgMDEtMS4xNy00LjJjLS41Mi0yLjQyLTEuNDYtMy4zMy0zLjUxLTMuNDFoLTIuMTV2Ny42MWgtMi4yNnptMi4yNiA4aDIuMzJjMi40MiAwIDQtMS4zMyA0LTMuMzMgMC0yLjI3LTEuNjQtMy4yNi00LTMuMjlhOS4yMSA5LjIxIDAgMDAtMi4yNC4yMXoiIGNsYXNzPSJjbHMtNSIvPjxwYXRoIGlkPSJwYXRoMTkzIiBkPSJNNTAuMjUgMTQ1LjQ0bC0xLjgyIDUuNTJoLTIuMzVsNi0xNy41NmgyLjczbDYgMTcuNTZoLTIuNDVsLTEuODgtNS41MnptNS43Ni0xLjc3bC0xLjcyLTUuMDZjLS40LTEuMTQtLjY1LTIuMTgtLjkxLTMuMmgtLjA1Yy0uMjYgMS0uNTUgMi4xMS0uODkgMy4xOGwtMS43MiA1LjA4eiIgY2xhc3M9ImNscy01Ii8+PHBhdGggaWQ9InBhdGgxOTUiIGQ9Ik03NS4yMyAxNTAuMzlhMTEuMzIgMTEuMzIgMCAwMS00LjY0LjgzYy01IDAtOC42Ny0zLjEyLTguNjctOC44OCAwLTUuNSAzLjcyLTkuMjIgOS4xNy05LjIyYTkuNDIgOS40MiAwIDAxNC4xNi43OGwtLjU0IDEuODdhOC4zMyA4LjMzIDAgMDAtMy41NC0uNzNjLTQuMTIgMC02Ljg1IDIuNjMtNi44NSA3LjI0IDAgNC4zIDIuNDcgNy4wNiA2Ljc1IDcuMDZhOSA5IDAgMDAzLjY5LS43M3oiIGNsYXNzPSJjbHMtNSIvPjxwYXRoIGlkPSJwYXRoMTk3IiBkPSJNODMuNiAxMzMuNjRhMjIgMjIgMCAwMTQuMTQtLjM2YzIuMjYgMCAzLjczLjM5IDQuODIgMS4yOGEzLjY4IDMuNjggMCAwMTEuNDYgMy4xIDQuMTcgNC4xNyAwIDAxLTMgMy44NnYuMDVhNC41MyA0LjUzIDAgMDEzLjYyIDQuNCA0LjczIDQuNzMgMCAwMS0xLjQ4IDMuNTJjLTEuMjMgMS4xMi0zLjIxIDEuNjQtNi4wNyAxLjY0YTI2LjI5IDI2LjI5IDAgMDEtMy41Mi0uMjF6bTIuMjcgNy4xOWgyLjA1YzIuNCAwIDMuODEtMS4yNSAzLjgxLTIuOTQgMC0yLjA2LTEuNTYtMi44Ny0zLjg2LTIuODdhOS40NCA5LjQ0IDAgMDAtMiAuMTZ6bTAgOC40MmExMi40NyAxMi40NyAwIDAwMS45LjFjMi4zNCAwIDQuNTEtLjg2IDQuNTEtMy40MSAwLTIuNC0yLjA2LTMuMzktNC41NC0zLjM5aC0xLjg5eiIgY2xhc3M9ImNscy01Ii8+PHBhdGggaWQ9InBhdGgxOTkiIGQ9Ik0xMDQuNiAxNTAuOTZsLS4xOC0xLjU5aC0uMDhhNC43MSA0LjcxIDAgMDEtMy44NiAxLjg3IDMuNTkgMy41OSAwIDAxLTMuODUtMy42MmMwLTMgMi43MS00LjcxIDcuNTgtNC42OXYtLjI2YTIuNiAyLjYgMCAwMC0yLjg2LTIuOTIgNi4zIDYuMyAwIDAwLTMuMjkuOTRsLS41Mi0xLjUyYTcuODUgNy44NSAwIDAxNC4xNC0xLjEyYzMuODYgMCA0LjggMi42MyA0LjggNS4xNXY0LjcyYTE3LjM5IDE3LjM5IDAgMDAuMjEgM3ptLS4zNC02LjQ0Yy0yLjUtLjA1LTUuMzQuMzktNS4zNCAyLjg0YTIgMiAwIDAwMi4xNiAyLjE5IDMuMTMgMy4xMyAwIDAwMy0yLjExIDIuMzMgMi4zMyAwIDAwLjEzLS43M3oiIGNsYXNzPSJjbHMtNSIvPjxwYXRoIGlkPSJwYXRoMjAxIiBkPSJNMTEwLjE4IDE0MS43N2MwLTEuMyAwLTIuMzctLjEtMy40MWgybC4xMyAyLjA4YTQuNjQgNC42NCAwIDAxNC4xNy0yLjM3YzEuNzUgMCA0LjQ1IDEgNC40NSA1LjM3djcuNTNoLTIuMjN2LTcuMjdjMC0yLS43NS0zLjczLTIuOTItMy43M2EzLjI3IDMuMjcgMCAwMC0zLjA4IDIuMzQgMy40OCAzLjQ4IDAgMDAtLjE1IDEuMDd2Ny41OGgtMi4yOXoiIGNsYXNzPSJjbHMtNSIvPjxwYXRoIGlkPSJwYXRoMjAzIiBkPSJNMTI2Ljg5IDE0NC4xNGguMDZjLjMxLS40NC43NS0xIDEuMTItMS40M2wzLjctNC4zNWgyLjc2bC00Ljg3IDUuMTkgNS41NCA3LjQyaC0yLjc4bC00LjM1LTYtMS4xNyAxLjN2NC43NGgtMi4zdi0xOC41NGgyLjI2eiIgY2xhc3M9ImNscy01Ii8+PHBhdGggaWQ9InBhdGgyMDUiIGQ9Ik0xNTYuODcgMTUwLjVhOC41IDguNSAwIDAxLTMuNjIuNzNjLTMuOCAwLTYuMjctMi41OC02LjI3LTYuNDRhNi40IDYuNCAwIDAxNi43Ny02LjcgNy42NiA3LjY2IDAgMDEzLjE4LjY1bC0uNTIgMS43OGE1LjI3IDUuMjcgMCAwMC0yLjY2LS42Yy0yLjg5IDAtNC40NSAyLjE0LTQuNDUgNC43NyAwIDIuOTIgMS44OCA0LjcxIDQuMzggNC43MWE2LjUyIDYuNTIgMCAwMDIuODEtLjYzeiIgY2xhc3M9ImNscy01Ii8+PHBhdGggaWQ9InBhdGgyMDciIGQ9Ik0xNzAuODEgMTQ0LjU1YzAgNC42Ni0zLjIzIDYuNy02LjI4IDYuNy0zLjQxIDAtNi0yLjUtNi02LjQ5IDAtNC4yMiAyLjc2LTYuNjkgNi4yNS02LjY5czYuMDMgMi42MyA2LjAzIDYuNDh6bS0xMCAuMTNjMCAyLjc2IDEuNTkgNC44NCAzLjgzIDQuODRzMy44My0yLjA2IDMuODMtNC45YzAtMi4xNC0xLjA3LTQuODQtMy43OC00Ljg0cy0zLjg5IDIuNTEtMy44OSA0LjkxeiIgY2xhc3M9ImNscy01Ii8+PHBhdGggaWQ9InBhdGgyMDkiIGQ9Ik0xNzMuNyAxNDEuNzdjMC0xLjMgMC0yLjM3LS4xLTMuNDFoMmwuMTEgMmguMDhhNC4zNCA0LjM0IDAgMDE0LTIuMzIgMy43NCAzLjc0IDAgMDEzLjU3IDIuNTMgNS4zNCA1LjM0IDAgMDExLjQxLTEuNjQgNC4zIDQuMyAwIDAxMi43OS0uODhjMS42NiAwIDQuMTQgMS4wOSA0LjE0IDUuNDd2Ny40MmgtMi4yNHYtNy4xNGMwLTIuNDMtLjg5LTMuODktMi43My0zLjg5YTMgMyAwIDAwLTIuNzEgMi4wOCA0IDQgMCAwMC0uMTggMS4xNXY3Ljc5aC0yLjI0di03LjU1YzAtMi0uODktMy40Ny0yLjYzLTMuNDdhMy4xNCAzLjE0IDAgMDAtMi44NCAyLjMgMy4yMyAzLjIzIDAgMDAtLjE4IDEuMTJ2Ny42MWgtMi4yNXoiIGNsYXNzPSJjbHMtNSIvPjxwYXRoIGlkPSJwYXRoMjExIiBkPSJNMTk1LjQxIDE0Mi40N2MwLTEuNjItLjA1LTIuOTItLjEtNC4xMWgyLjA2bC4xIDIuMTZoLjA1YTUgNSAwIDAxNC40OC0yLjQ1YzMuMDUgMCA1LjM0IDIuNTggNS4zNCA2LjQxIDAgNC41NC0yLjc2IDYuNzctNS43MyA2Ljc3YTQuNDEgNC40MSAwIDAxLTMuODgtMmgtLjA2djYuODVoLTIuMjZ6bTIuMjYgMy4zNmE1LjY3IDUuNjcgMCAwMC4xLjk0IDMuNTUgMy41NSAwIDAwMy40NCAyLjY5YzIuNDIgMCAzLjgzLTIgMy44My00Ljg3IDAtMi41My0xLjMzLTQuNjktMy43Ni00LjY5YTQgNCAwIDAwLTMuNjIgMy43N3oiIGNsYXNzPSJjbHMtNSIvPjxwYXRoIGlkPSJwYXRoMjEzIiBkPSJNMjE3LjIyIDE1MC45NmwtLjE5LTEuNTloLS4wN2E0LjcgNC43IDAgMDEtMy44NSAxLjg3IDMuNTkgMy41OSAwIDAxLTMuODYtMy42MmMwLTMgMi43MS00LjcxIDcuNTgtNC42OXYtLjI2YTIuNiAyLjYgMCAwMC0yLjg3LTIuOTIgNi4yNyA2LjI3IDAgMDAtMy4yOC45NGwtLjUyLTEuNTJhNy44MyA3LjgzIDAgMDE0LjE0LTEuMTJjMy44NSAwIDQuNzkgMi42MyA0Ljc5IDUuMTV2NC43MmExNy44NiAxNy44NiAwIDAwLjIxIDN6bS0uMzQtNi40NGMtMi41LS4wNS01LjM1LjM5LTUuMzUgMi44NGEyIDIgMCAwMDIuMTcgMi4xOSAzLjE0IDMuMTQgMCAwMDMtMi4xMSAyLjQ4IDIuNDggMCAwMC4xMy0uNzN6IiBjbGFzcz0iY2xzLTUiLz48cGF0aCBpZD0icGF0aDIxNSIgZD0iTTIyMi43OCAxNDEuNzdjMC0xLjMgMC0yLjM3LS4xLTMuNDFoMmwuMTMgMi4wOGE0LjY0IDQuNjQgMCAwMTQuMTctMi4zN2MxLjc0IDAgNC40NSAxIDQuNDUgNS4zN3Y3LjUzaC0yLjI5di03LjI3YzAtMi0uNzYtMy43My0yLjkyLTMuNzNhMy4yNiAzLjI2IDAgMDAtMy4wNyAyLjM0IDMuMzQgMy4zNCAwIDAwLS4xNSAxLjA3djcuNThoLTIuM3oiIGNsYXNzPSJjbHMtNSIvPjxwYXRoIGlkPSJwYXRoMjE3IiBkPSJNMjM3Ljc0IDEzOC4zNmwyLjc2IDcuNDVjLjI5LjgzLjYgMS44Mi44MSAyLjU4aC4wNmMuMjMtLjc2LjQ5LTEuNzIuOC0yLjYzbDIuNS03LjRoMi40MmwtMy40NCA5Yy0xLjY0IDQuMzItMi43NiA2LjU0LTQuMzIgNy44OWE2LjI3IDYuMjcgMCAwMS0yLjgxIDEuNDhsLS41Ny0xLjkzYTYuMDcgNi4wNyAwIDAwMi0xLjEyIDcgNyAwIDAwMS45My0yLjU1IDEuODIgMS44MiAwIDAwLjE4LS41NSAyLjE1IDIuMTUgMCAwMC0uMTYtLjZsLTQuNjctMTEuNjJ6IiBjbGFzcz0iY2xzLTUiLz48L3N2Zz4=" alt="bKash" class="h-7 w-auto">
+        <span class="px-2.5 py-1 rounded bg-light-primary-container text-light-on-primary-container text-label-sm font-semibold">Survey Platform</span>
+      </a>
+      <span class="text-light-on-surface-variant text-label-sm hidden sm:inline">/ Conditional Logic &amp; Validation</span>
+    </div>
+    <a href="../04._question_builder/code.html" class="text-label-lg text-light-primary hover:underline">Back to Builder</a>
+  </header>
+
+  <main class="max-w-5xl w-full mx-auto px-6 py-8 flex-1 flex flex-col gap-6">
+    <section class="bg-light-surface rounded-md border border-light-outline-variant p-6 shadow-sm flex flex-col gap-5">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface">Conditional Logic &amp; Validation</h1>
+          <p class="text-body-md text-light-on-surface-variant">Control question visibility and enforce input constraints across Merchant and Field Agent journeys.</p>
+        </div>
+        <button type="button" onclick="addRule()" class="h-10 px-4 rounded bg-light-primary text-light-on-primary text-label-lg inline-flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span>Add Logic Rule</span>
+        </button>
+      </div>
+
+      <div id="rules-container" class="flex flex-col gap-3"></div>
+
+      <div class="p-4 rounded bg-light-surface-variant border border-light-outline">
+        <h2 class="text-title-md text-light-on-surface mb-3">Numeric &amp; Field Validation Rules</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-body-md">
+          <div class="p-3 rounded bg-light-surface border border-light-outline-variant">
+            <span class="font-mono text-mono-md text-light-primary font-semibold">Q07 • Cash Sales %</span>
+            <p class="text-light-on-surface-variant mt-1">Allowed range: <strong class="text-light-on-surface">0% – 100%</strong>. Blocks values &gt; 100%.</p>
+          </div>
+          <div class="p-3 rounded bg-light-surface border border-light-outline-variant">
+            <span class="font-mono text-mono-md text-light-primary font-semibold">Q08 • Monthly Net Income</span>
+            <p class="text-light-on-surface-variant mt-1">Helper definition locked: <strong class="text-light-on-surface">Net profit after stock &amp; rent</strong> (distinct from gross revenue).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
+        <a href="../04._question_builder/code.html" class="h-11 px-5 rounded border border-light-outline text-light-on-surface text-label-lg inline-flex items-center">Back</a>
+        <div class="flex items-center gap-3">
+          <a href="../04._question_builder/code.html" onclick="saveRules()" class="h-11 px-5 rounded border border-light-outline bg-light-surface text-light-on-surface text-label-lg inline-flex items-center hover:bg-light-surface-variant">Save Rules</a>
+          <a href="../07._language_management/code.html" onclick="saveRules()" class="h-11 px-6 rounded bg-light-primary text-light-on-primary text-label-lg inline-flex items-center gap-2">
+            <span>Continue to Language Management</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const rules = [
+      { id: 'R1', trigger: 'Q01 (Merchant Consent)', op: 'equals', val: 'No (Declined)', action: 'Terminate & block financing assessment (Unscored)' },
+      { id: 'R2', trigger: 'Q03 (Shop Ownership)', op: 'equals', val: 'Rented', action: 'Show Q04 (Monthly Shop Rent in BDT)' },
+      { id: 'R3', trigger: 'Q09 (Existing External Loans)', op: 'equals', val: 'Yes', action: 'Show Q10 (Repeatable Loan Details)' },
+      { id: 'R4', trigger: 'Q09 (Existing External Loans)', op: 'equals', val: 'No', action: 'Skip Q10 (Repeatable Loan Details)' }
+    ];
+    function saveRules() {
+      try {
+        const s = JSON.parse(localStorage.getItem('bkash_survey_store_v1') || '{}');
+        s.rules = rules;
+        localStorage.setItem('bkash_survey_store_v1', JSON.stringify(s));
+      } catch (e) {}
+    }
+    function addRule() {
+      rules.push({ id: 'R' + (rules.length + 1), trigger: 'Q11 (Required Financing)', op: 'greater than', val: '৳100,000', action: 'Require Q15 (Shelf Photograph)' });
+      renderRules();
+    }
+    function renderRules() {
+      document.getElementById('rules-container').innerHTML = rules.map((r, i) => `
+        <div class="p-4 rounded border border-light-outline bg-light-surface flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 text-body-md">
+            <span class="font-mono text-mono-md font-semibold text-light-primary">${r.id}</span>
+            <span class="text-light-on-surface-variant">IF</span>
+            <span class="px-2.5 py-1 rounded bg-light-surface-variant border border-light-outline font-medium">${r.trigger}</span>
+            <span class="text-light-on-surface-variant">${r.op}</span>
+            <span class="px-2.5 py-1 rounded bg-light-primary-container text-light-on-primary-container font-semibold">${r.val}</span>
+            <span class="text-light-on-surface-variant">→</span>
+            <span class="font-semibold text-light-on-surface">${r.action}</span>
+          </div>
+          ${i > 3 ? `<button type="button" onclick="rules.splice(${i},1);renderRules()" class="text-error text-label-sm font-semibold">Remove</button>` : `<span class="text-label-sm text-light-on-surface-variant">Core Rule</span>`}
+        </div>
+      `).join('');
+    }
+    renderRules();
+  </script>
+
+
+</body></html>
