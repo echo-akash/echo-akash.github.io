@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Survey Operations Platform: Product Case Study | Akash Poddar</title>
+<meta name="description" content="How I framed, scoped and designed a no-code survey platform for 200,000 merchants and 1,500 field agents: decisions, edge cases, assumptions and AI use.">
+<link rel="canonical" href="https://echo-akash.github.io/surveyplatform.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27><rect width=%2732%27 height=%2732%27 rx=%274%27 fill=%27%230e0e0e%27/><text x=%2716%27 y=%2722%27 font-family=%27Georgia,serif%27 font-size=%2714%27 font-weight=%27600%27 fill=%27%23f7f5f0%27 text-anchor=%27middle%27>AP</text></svg>" />
+<meta property="og:title" content="Survey Operations Platform: Product Case Study | Akash Poddar"><meta property="og:description" content="How I framed, scoped and designed a no-code survey platform for 200,000 merchants and 1,500 field agents: decisions, edge cases, assumptions and AI use."><meta property="og:type" content="article"><meta property="og:url" content="https://echo-akash.github.io/surveyplatform.html"><meta property="og:image" content="https://echo-akash.github.io/og-image.png">
+<meta name="author" content="Akash Poddar"><meta name="robots" content="index, follow"><meta name="theme-color" content="#0e0e0e">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Survey Operations Platform case study","description":"How I framed, scoped and designed a no-code survey platform for 200,000 merchants and 1,500 field agents: decisions, edge cases, assumptions and AI use.","author":{"@type":"Person","name":"Akash Poddar","url":"https://echo-akash.github.io/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap"></noscript>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--ink:#0e0e0e;--mid:#444;--muted:#5f5f5f;--surface:#f7f5f0;--white:#fff;--accent:#1d4ed8;--al:#eff6ff;--purple:#6d28d9;--pl:#f0ebff;--green:#166534;--gl:#dcfce7;--amber:#92400e;--aml:#fef3e2;--line:rgba(0,0,0,.1);--serif:'Fraunces',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--r:10px;--w:1000px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--surface);color:var(--ink);font-size:15px;line-height:1.65;overflow-wrap:break-word}
+[hidden]{display:none!important}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.2;letter-spacing:-.015em}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 40px}
+.skip{position:absolute;left:-999px;z-index:200;background:#fff;padding:10px}.skip:focus{left:8px;top:8px}
+.top{position:fixed;inset:0 0 auto;z-index:100;height:56px;background:rgba(247,245,240,.95);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 40px}
+.logo{font-family:var(--serif);font-weight:600;color:var(--ink);text-decoration:none;font-size:16px;padding:8px 0}
+.nav-links{display:flex;gap:32px;list-style:none}.nav-links a{display:inline-block;padding:6px 0;font-size:13px;color:var(--mid);text-decoration:none}.nav-links a:hover{color:var(--accent)}
+.hero-cta{margin-top:24px}
+.cta{font-size:13px;padding:7px 18px;background:var(--ink);color:#fff;border-radius:20px;text-decoration:none;white-space:nowrap}
+.hero{background:var(--ink);color:#fff;padding:120px 0 64px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 80% 40%,rgba(29,78,216,.28),transparent 70%),linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px) 0 0/60px 60px}
+.hero .wrap{position:relative}.bar{width:64px;height:4px;background:#3b82f6;border-radius:2px;margin-bottom:26px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-bottom:22px}.tags li{font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:4px 13px;color:#cbd5e1}
+h1{font-size:clamp(32px,5.6vw,58px);letter-spacing:-.03em;line-height:1.06;max-width:880px;margin-bottom:20px}h1 em{font-weight:300;color:#93c5fd}
+.hero p{font-size:17px;font-weight:300;color:#c9c9c9;max-width:640px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;border-top:1px solid rgba(255,255,255,.12);margin-top:44px;padding-top:30px;gap:20px}.kpis b{display:block;font-family:var(--serif);font-size:30px}.kpis span{font-size:12px;color:#b5b5b5}
+.toc{position:sticky;top:56px;z-index:90;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}.toc div{display:flex;width:max-content;margin:0 auto;padding:0 16px}
+.toc-item{display:flex;gap:6px;align-items:center;white-space:nowrap;padding:14px 11px;font-size:12px;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent}.toc-item span{font-size:10px;color:#6b6b6b}.toc-item.active,.toc-item:hover{color:var(--accent);border-color:var(--accent)}
+.sec{padding:72px 0;scroll-margin-top:100px;border-bottom:1px solid var(--line)}.sec:nth-of-type(even){background:#fcfbf8}
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:12px}
+h2{font-size:32px;max-width:780px;margin-bottom:26px}h3{font-size:20px;margin:40px 0 14px}h4{font-size:16px;margin-bottom:8px}
+.sec p{color:var(--mid);max-width:780px;margin-bottom:12px}strong{font-weight:500;color:var(--ink)}
+.src{display:inline-block;font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;border-radius:4px;padding:2px 8px;vertical-align:middle}.src.b{background:var(--gl);color:var(--green)}.src.a{background:var(--aml);color:var(--amber)}.src.p{background:var(--pl);color:var(--purple)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;color:var(--muted);margin-top:16px}
+.brief{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}.brief div{background:#fff;padding:20px 22px}dt{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;font-weight:500}dd{font-size:14px;color:var(--mid)}
+figcaption{font-weight:500;font-size:13px;margin-bottom:10px}figcaption.after{margin-top:22px}
+.pipe,.states,.road{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.pipe li,.states li{position:relative;background:#fff;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:8px;padding:12px}.pipe.bad li{border-top-color:#b45309;background:var(--aml)}.pipe.good li,.states li.done{border-top-color:var(--green);background:var(--gl)}
+.pipe li:not(:last-child)::after,.states li:not(:last-child)::after{content:'\2192';position:absolute;right:-16px;top:35%;color:var(--muted)}
+.pipe b,.states b{display:block;font-size:13px;font-weight:500;line-height:1.35}.pipe span,.states span{display:block;font-size:12px;color:var(--mid);margin-top:4px}
+.gap,.lanes,.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.gap>div{border-radius:var(--r);padding:22px;border:1px solid var(--line);background:#fff}.gap .need{border:2px solid var(--accent);background:var(--al)}.gap ul{padding-left:18px;font-size:14px;color:var(--mid)}
+.tree .effect{background:var(--ink);color:#fff;border-radius:var(--r);padding:16px;text-align:center;font-family:var(--serif);font-size:17px}
+.tree ul{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;border-top:2px solid var(--ink);margin:22px 0 0;padding-top:0}.tree li{position:relative;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:20px}.tree li::before{content:'';position:absolute;left:50%;top:-21px;height:20px;border-left:2px solid var(--ink)}.tree b{display:block;font-size:13px;font-weight:500}.tree span{font-size:12px;color:var(--mid)}
+blockquote{border-left:3px solid var(--accent);background:var(--al);padding:18px 22px;margin:28px 0 0;border-radius:0 var(--r) var(--r) 0;font-family:var(--serif);font-size:18px;line-height:1.5}
+.roles{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px;margin-bottom:22px}.roles article{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;font-size:13.5px}.roles article.primary{border:2px solid var(--accent)}.roles h3{margin:6px 0 2px;font-size:18px}.rank{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)!important}.where{font-size:12px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tiles div{background:#fff;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;padding:16px}.tiles b,.depth b{display:block;font-family:var(--serif);font-size:17px}.tiles span,.depth span{font-size:13px;color:var(--mid)}
+.depth{display:grid;grid-template-columns:2fr 1.3fr 1fr;gap:6px}.depth div{padding:16px;border-radius:8px;background:var(--al);border:1px solid #93c5fd}.depth div:nth-child(2){background:#fff}.depth div:nth-child(3){background:transparent;border-style:dashed}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border:1px solid var(--line)}.tbl th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:12px 14px;border-bottom:2px solid var(--line)}.tbl td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--mid)}.tbl td:first-child{color:var(--ink);font-weight:500}
+.sys{max-width:720px;margin:0 auto;text-align:center}.node{background:#fff;border:2px solid var(--accent);border-radius:var(--r);padding:16px}.node.core{background:var(--ink);border-color:var(--ink);color:#fff}.node b{display:block;font-family:var(--serif);font-size:17px}.node span{font-size:13px}.arrow{font-size:12px;color:var(--muted);padding:10px}
+.path{list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}.path li{counter-increment:p;border-top:3px solid var(--accent);padding-top:8px;font-size:12px;line-height:1.35}.path li::before{content:counter(p);display:block;font-family:var(--serif);font-size:20px;color:var(--accent)}.path .m{border-color:var(--purple)}.path em{display:block;color:var(--purple);font-size:11px}
+.lane{background:var(--al);border-radius:var(--r);padding:18px}.lane.agent{background:var(--pl)}.lane ol{list-style:none;margin-top:8px}.lane li{background:#fff;border-radius:6px;padding:8px 12px;margin-top:6px;font-size:13.5px}.record{grid-column:1/-1;background:var(--ink);color:#fff;border-radius:var(--r);padding:14px;text-align:center;font-size:13.5px}
+.sim{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:0 12px 32px rgba(0,0,0,.06)}.consent{display:flex;gap:10px;align-items:center;font-weight:500;padding-bottom:14px;min-height:44px}.consent input{width:20px;height:20px}
+.row{display:grid;grid-template-columns:1.2fr 2fr 90px 60px;gap:14px;align-items:end;padding:12px 0;border-top:1px solid var(--line)}.qn{font-weight:500;align-self:center}.row label{font-size:11px;color:var(--muted)}select,input[type=number]{display:block;width:100%;min-height:42px;border:1px solid #888;border-radius:6px;padding:6px 8px;font:inherit;font-size:14px;color:var(--ink);background:#fff}output{font-family:var(--serif);font-size:20px;text-align:right;align-self:center}
+.result{display:flex;gap:20px;align-items:center;background:var(--ink);color:#fff;border-radius:8px;padding:18px 22px;margin-top:10px}.result b{font-family:var(--serif);font-size:42px;min-width:110px}
+.note-box{border:1px solid #d97706;background:var(--aml);border-radius:var(--r);padding:20px 22px;margin-top:20px}.note-box h3{margin:0 0 8px}
+.dec{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;margin-bottom:16px}.dec h3{margin:0 0 12px;display:flex;gap:14px}.dec h3 span{color:var(--accent)}.opts{font-size:13.5px;max-width:none!important}.opts b,.why b{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}mark{background:var(--gl);color:var(--green);font-weight:500;padding:1px 6px;border-radius:4px}.why{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;border-top:1px solid var(--line);padding-top:14px}.why p{font-size:13.5px;margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.filters button{font:inherit;font-size:13px;min-height:44px;padding:8px 16px;border-radius:24px;border:1px solid #888;background:#fff;color:var(--ink);cursor:pointer}.filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cases{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.cases li{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px}.cases span{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}.cases b{display:block;font-weight:500;font-size:14px}.cases p{font-size:13.5px;margin:6px 0 0}
+.lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}.lessons div{background:#fff;border:1px solid var(--line);border-top:3px solid var(--purple);border-radius:8px;padding:18px;font-size:13.5px}.lessons h3{font-size:16px;margin:0 0 8px}
+.north{background:var(--ink);color:#fff;border-radius:var(--r);padding:22px;text-align:center}.north span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#93c5fd}.north b{display:block;font-family:var(--serif);font-size:21px;margin-top:6px}.inputs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.inputs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px}.inputs p{font-size:13px;margin:0}.inputs h3{font-size:16px;margin:0 0 8px}
+.road{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}.road li{border-top:3px solid var(--accent);padding:18px 16px 0 0;position:relative}.road li::before{content:'';position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--accent)}.road span{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}.road b{display:block;font-family:var(--serif);font-size:16px;margin:4px 0}.road p{font-size:13px}.road em{font-size:12.5px;color:var(--green);font-style:normal;font-weight:500}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 22px;border-radius:24px;background:var(--accent);color:#fff;text-decoration:none;font-weight:500;font-size:14px}.btn.pending{background:#fff;color:var(--muted);border:1px dashed #888}
+.proto{background:var(--al);border-radius:var(--r);padding:26px}.small{font-size:13px}
+footer{background:#111;color:#c4c4c4;padding:56px 0 28px}footer .big{font-family:var(--serif);font-size:26px;line-height:1.35;color:#fff;max-width:720px}footer .links{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 34px}footer .links a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.25);border-radius:24px;padding:10px 18px;font-size:13px}footer .fine{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;font-size:12px}
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}.js .reveal.visible{opacity:1;transform:none}
+@media(max-width:860px){
+.wrap{padding:0 20px}.top{padding:0 16px}.nav-links{display:none}.hero{padding:92px 0 44px}.kpis{grid-template-columns:1fr 1fr}.sec{padding:48px 0}h2{font-size:24px}h3{font-size:18px}
+.brief,.gap,.roles,.tiles,.depth,.why,.cases,.lessons,.tree ul,.pipe,.states{grid-template-columns:minmax(0,1fr)}.inputs{grid-template-columns:1fr 1fr}.path{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pipe li:not(:last-child)::after,.states li:not(:last-child)::after{content:'\2193';right:50%;top:auto;bottom:-20px}.pipe,.states{gap:20px}
+.tree ul{border:0;border-left:2px solid var(--ink);margin:0 0 0 10px;padding-left:18px}.tree li{margin-top:12px}.tree li::before{left:-19px;top:50%;width:18px;height:0;border:0;border-top:2px solid var(--ink)}
+.road{grid-template-columns:minmax(0,1fr)}.road li{border-top:0;border-left:3px solid var(--accent);padding:0 0 22px 22px}.road li::before{top:3px;left:-9px}
+.row{grid-template-columns:1fr 90px;gap:8px}.qn,.row label:first-of-type{grid-column:1/-1}output{align-self:end}.result{flex-wrap:wrap;gap:6px}
+.tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}.tbl{border:0;background:transparent}.tbl thead{display:none}.tbl tr{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px}.tbl td{border:0;padding:3px 0}.tbl td[data-label]::before{content:attr(data-label);display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:6px}}
+@media(max-width:420px){.lanes,.pair{grid-template-columns:minmax(0,1fr)}.cta{padding:7px 12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}}
+@media print{.top,.toc{display:none}.js .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main"><a class="logo" href="index.html">Akash Poddar</a><ul class="nav-links"><li><a href="work.html">Case Studies</a></li><li><a href="index.html#experience">Experience</a></li><li><a href="index.html#skills">Skills</a></li><li><a href="index.html#contact">Contact</a></li></ul><a class="cta" href="index.html#contact">Get in touch</a></nav>
+<header class="hero"><div class="wrap"><div class="bar"></div>
+<ul class="tags"><li>Product case study</li><li>Survey operations platform</li><li>Concept &middot; Assessment &middot; 2026</li></ul>
+<h1>Helping a business understand its merchants <em>without waiting on Engineering</em></h1>
+<p>How I framed the problem, scoped a first version and designed a no-code survey platform that works in Bangla and English, online or off.</p>
+<p class="hero-cta"><a class="btn" href="intelligent-machines/stitch_bkash_design_system_replicator/01._survey_dashboard/code.html" target="_blank" rel="noopener">Open the prototype &#8599;</a></p>
+<ul class="kpis"><li><b>200K</b><span>merchants to reach</span></li><li><b>1,500</b><span>field agents in patchy coverage</span></li><li><b>2</b><span>existing mobile apps to use</span></li><li><b>Weeks</b><span>to build one survey today</span></li></ul>
+</div></header>
+<nav class="toc" aria-label="Table of contents"><div><a class="toc-item" href="#summary"><span>01</span>Summary</a><a class="toc-item" href="#problem"><span>02</span>Problem</a><a class="toc-item" href="#users"><span>03</span>Users</a><a class="toc-item" href="#scope"><span>04</span>Scope</a><a class="toc-item" href="#solution"><span>05</span>Solution</a><a class="toc-item" href="#scoring"><span>06</span>Scoring</a><a class="toc-item" href="#decisions"><span>07</span>Decisions</a><a class="toc-item" href="#field"><span>08</span>Edge cases</a><a class="toc-item" href="#assumptions"><span>09</span>Assumptions</a><a class="toc-item" href="#ai"><span>10</span>AI use</a><a class="toc-item" href="#measure"><span>11</span>Success</a><a class="toc-item" href="#prototype"><span>12</span>Prototype</a></div></nav>
+<main id="main">
+<section class="sec" id="summary"><div class="wrap"><p class="eyebrow">01 &mdash; The one-minute version</p><h2>A client cannot learn about its merchants without waiting weeks for Engineering.</h2>
+<dl class="brief reveal">
+<div><dt>Who it is for</dt><dd><strong>Primary:</strong> Risk, Research and Marketing staff who need answers and cannot code. Risk leads, because financing depends on it.<br><strong>Also:</strong> merchants and field staff who answer.</dd></div>
+<div><dt>Problem it solves</dt><dd>Every survey takes weeks to build, runs on paper and spreadsheets, and returns answers that are hard to trust or consolidate.</dd></div>
+<div><dt>First version</dt><dd>Build, translate, score, target and publish a survey without Engineering. Collect it in the two existing apps, including offline.</dd></div>
+<div><dt>Deliberately left out</dt><dd>Loan decisions, underwriting models, analytics dashboards, AI-written surveys, SMS or WhatsApp delivery.</dd></div>
+<div><dt>Hardest call</dt><dd>One merchant assessment, two sources of truth: what the merchant says and what the agent sees, linked but never merged.</dd></div>
+<div><dt>My role and status</dt><dd>Solo product work on a take-home assessment for a fictional client. A concept and prototype: not built, shipped or tested with users.</dd></div>
+</dl>
+<div class="legend"><span>Reading this page:</span><span class="src b">From the brief</span><span class="src a">My assumption</span><span class="src p">My proposal</span></div></div></section>
+<section class="sec" id="problem"><div class="wrap"><p class="eyebrow">02 &mdash; Framing the problem</p><h2>The request sounded like a form builder. The problem was the whole loop from question to usable answer.</h2>
+<figure class="reveal"><figcaption>How a survey happens today <span class="src b">From the brief</span></figcaption>
+<ol class="pipe bad"><li><b>Team needs to know something</b><span>Risk, Research or Marketing</span></li><li><b>Engineering builds a form</b><span>Takes weeks, every time</span></li><li><b>Paper and spreadsheets</b><span>No consistent checks</span></li><li><b>Manual consolidation</b><span>Slow</span></li><li><b>Doubtful answers</b><span>Origin unclear</span></li></ol>
+<figcaption class="after">How it should work <span class="src p">My proposal</span></figcaption>
+<ol class="pipe good"><li><b>Team needs to know something</b><span>Same trigger</span></li><li><b>Team builds it</b><span>No code</span></li><li><b>Existing apps collect it</b><span>Validated, offline-safe</span></li><li><b>One structured record</b><span>Source and version kept</span></li><li><b>Usable answer</b><span>Traceable</span></li></ol></figure>
+
+<h3>Ask only for what the platform does not already know</h3>
+<div class="gap reveal">
+<div class="known"><h4>Already held: prefill or reuse</h4><ul><li>Digital payment amounts, counts, customers, monthly trend</li><li>Business type, location, verified owner</li><li>Assigned agent and territory</li><li>Platform financing and repayment record</li></ul></div>
+<div class="need"><h4>Missing: worth a merchant's time</h4><ul><li>Share of sales taken in cash</li><li>Ownership, rent and business income</li><li>Loans from other lenders</li><li>Seasonal highs and lows</li><li>Financing amount and purpose</li></ul></div>
+</div>
+
+<h3>Why it happens</h3>
+<div class="tree reveal">
+<div class="effect">Teams cannot get trustworthy merchant information in time to act on it</div>
+<ul>
+<li><b>Engineering dependency</b><span>Questions live in code, so every change is a release.</span></li>
+<li><b>No common structure</b><span>Each form and sheet defines answers its own way.</span></li>
+<li><b>No provenance</b><span>Nobody can tell who answered, when, or against which version.</span></li>
+<li><b>Rules locked in code</b><span>Risk cannot change how an answer is scored.</span></li>
+<li><b>Field reality ignored</b><span>Patchy internet and two languages.</span></li>
+</ul></div>
+<blockquote>The opportunity is not "make forms faster". It is a reusable <strong>survey operations capability</strong>: define once, collect anywhere, trust the record.</blockquote></div></section>
+<section class="sec" id="users"><div class="wrap"><p class="eyebrow">03 &mdash; Who it is for</p><h2>Three kinds of people touch a survey. Their needs conflict, so I ranked them.</h2>
+<div class="roles reveal">
+<article class="primary"><p class="rank">Primary &middot; creates</p><h3>Risk, Research, Marketing</h3><p class="where">Head-office web portal</p><p><strong>Job:</strong> "When I need to know something about merchants, let me launch it myself."</p><p><strong>Design for:</strong> control, safe publishing, clear errors.</p></article>
+<article><p class="rank">Secondary &middot; answers</p><h3>200,000 merchants</h3><p class="where">Merchant App</p><p><strong>Job:</strong> "Tell me why you are asking, then keep it short."</p><p><strong>Design for:</strong> consent, plain Bangla or English, save and resume.</p></article>
+<article><p class="rank">Secondary &middot; collects and answers</p><h3>1,500 field agents and their managers</h3><p class="where">Field Agent App</p><p><strong>Job:</strong> "Do not lose my visit when the signal drops."</p><p><strong>Design for:</strong> offline work, fast capture, honest sync status.</p></article>
+</div>
+<p>A fourth group, the people who <strong>use</strong> the answers, shapes the data design: every response must be exportable with its source, version and timestamp.</p>
+<blockquote>When needs conflict, <strong>respondent effort beats creator flexibility</strong>. A powerful builder that produces a tiring survey still fails.</blockquote></div></section>
+<section class="sec" id="scope"><div class="wrap"><p class="eyebrow">04 &mdash; Scoping version one</p><h2>The test for every feature: without it, can a team still get a trustworthy answer on its own?</h2><h3>In version one</h3><div class="tiles reveal"><div><b>Build</b><span>Questions, sections, required fields, ranges, conditional logic, repeatable groups</span></div><div><b>Translate</b><span>English and Bangla content, with missing translations blocking publish</span></div><div><b>Score</b><span>Answer points, question weights, 100% check, test calculator</span></div><div><b>Target and send</b><span>Merchant or employee audience, existing-profile filters, schedule, agent follow-up</span></div><div><b>Collect</b><span>Save and resume, offline, photo and location, safe retry</span></div><div><b>Govern</b><span>Roles, immutable published versions, audit of who answered what</span></div></div>
+<h3>Left out, and why</h3>
+<table class="tbl reveal"><thead><tr><th scope="col">Not in version one</th><th scope="col">Why</th><th scope="col">Revisit when</th></tr></thead><tbody>
+<tr><td>Automated loan approval</td><td data-label="Why">A survey score is one input, not a credit decision.</td><td data-label="Revisit when">A separate underwriting process exists.</td></tr>
+<tr><td>Machine-learned scoring</td><td data-label="Why">No validated outcome data is given.</td><td data-label="Revisit when">Responses can be matched to repayment history.</td></tr>
+<tr><td>Analytics dashboards</td><td data-label="Why">Bad inputs make confident, wrong charts.</td><td data-label="Revisit when">Valid response rate is stable.</td></tr>
+<tr><td>AI-generated surveys</td><td data-label="Why">Authoring effort is not the main delay.</td><td data-label="Revisit when">Teams publish often and ask for it.</td></tr>
+<tr><td>SMS and WhatsApp delivery</td><td data-label="Why">The two existing apps are the stated channels.</td><td data-label="Revisit when">App reach proves too low.</td></tr>
+<tr><td>Custom scripts and formulas</td><td data-label="Why">Brings the technical skill barrier back.</td><td data-label="Revisit when">Simple rules block real surveys.</td></tr>
+<tr><td>External survey tools</td><td data-label="Why">The solution must sit inside the client's platform.</td><td data-label="Revisit when">Not planned.</td></tr>
+</tbody></table>
+<h3>Prototype depth is not product scope</h3>
+<div class="depth reveal"><div><b>Clickable</b><span>Creation to publication</span></div><div><b>Reference screens</b><span>Merchant, agent, employee, offline</span></div><div><b>Designed on paper</b><span>Viewing and using results</span></div></div></div></section>
+<section class="sec" id="solution"><div class="wrap"><p class="eyebrow">05 &mdash; The solution</p><h2>One survey definition, three experiences, one record.</h2>
+<figure class="sys reveal" aria-label="System diagram">
+<div class="node"><b>Head-office web portal</b><span>Build &middot; Score &middot; Publish</span></div>
+<div class="arrow">publishes a locked version &darr;</div>
+<div class="node core"><b>Survey platform, inside the client's own systems</b><span>Definitions &middot; Versions &middot; Assignments &middot; Responses &middot; Scores</span></div>
+<div class="arrow">assigns &darr; &nbsp; &uarr; returns answers</div>
+<div class="pair"><div class="node"><b>Merchant App</b><span>Self-completion</span></div><div class="node"><b>Field Agent App</b><span>Assisted visits and employee check-ins</span></div></div>
+</figure>
+<h3>The creator's path, from need to published</h3>
+<ol class="path reveal"><li>Purpose and owner</li><li>Audience and channel</li><li>Questions</li><li>Rules and validation</li><li>Bangla and English</li><li class="m">Scoring and test<em>merchant assessment only</em></li><li>Targeting and schedule</li><li>Review errors</li><li>Publish</li></ol>
+<h3>One assessment, two lanes</h3>
+<div class="lanes reveal">
+<div class="lane"><b>Merchant</b><ol><li>Consent</li><li>Business answers</li><li>Loans and financing need</li></ol></div>
+<div class="lane agent"><b>Field agent</b><ol><li>Stock level</li><li>Shelf photo</li><li>How busy the shop is</li></ol></div>
+<div class="record">Linked by assessment ID. Each answer keeps its author, channel, time and survey version.</div>
+</div>
+<h3>The improved merchant questionnaire</h3>
+<p>The brief's appendix gives a draft from the Risk team. I reorganised it rather than copying it. <span class="src p">My proposal</span></p>
+<table class="tbl reveal"><thead><tr><th scope="col">Block</th><th scope="col">Asks</th><th scope="col">Answered by</th><th scope="col">What I changed</th></tr></thead><tbody>
+<tr><td>Consent</td><td data-label="Asks">Agreement to use answers for financing assessment</td><td data-label="Answered by">Merchant only</td><td data-label="Change">Moved from last to first</td></tr>
+<tr><td>Shop profile</td><td data-label="Asks">Name, business type, owned or rented, rent, years operating</td><td data-label="Answered by">Merchant</td><td data-label="Change">Prefill known fields; rent only if rented; added years operating</td></tr>
+<tr><td>Trade</td><td data-label="Asks">Normal-day sales, busy-day sales, cash share, monthly income</td><td data-label="Answered by">Merchant</td><td data-label="Change">Define "income" (sales, gross or net) before launch</td></tr>
+<tr><td>Seasonality</td><td data-label="Asks">Strongest and weakest periods</td><td data-label="Answered by">Merchant</td><td data-label="Change">Added: the scenario needs it, the draft lacked it</td></tr>
+<tr><td>Debt</td><td data-label="Asks">Lender, amount owed, monthly repayment</td><td data-label="Answered by">Merchant</td><td data-label="Change">Repeatable, because there can be several loans</td></tr>
+<tr><td>Need</td><td data-label="Asks">Amount wanted and purpose</td><td data-label="Answered by">Merchant</td><td data-label="Change">Structured choices plus "Other"</td></tr>
+<tr><td>Observation</td><td data-label="Asks">Stock level, shelf photo, customer activity</td><td data-label="Answered by">Agent only</td><td data-label="Change">Held as separate evidence</td></tr>
+</tbody></table></div></section>
+<section class="sec" id="scoring"><div class="wrap"><p class="eyebrow">06 &mdash; Configurable scoring</p><h2>Risk changes the rules, tests them, then publishes. Try it.</h2>
+<p>Score = sum of (question weight &times; answer points &divide; 100). Values are illustrative, not credit-risk parameters. <span class="src a">My assumption</span></p>
+<div class="sim reveal">
+<label class="consent"><input type="checkbox" id="consent" checked> Merchant has given consent</label>
+<div class="row"><span class="qn">Shop ownership</span><label>Answer<select id="a1" aria-label="Shop ownership answer"><option value="100" selected>Owned (100 pts)</option><option value="60">Rented (60 pts)</option></select></label><label>Weight %<input id="w1" aria-label="Shop ownership weight" type="number" min="0" max="100" value="20" inputmode="numeric"></label><output id="c1"></output></div>
+<div class="row"><span class="qn">Years operating</span><label>Answer<select id="a2" aria-label="Years operating answer"><option value="100">5 years or more (100 pts)</option><option value="70" selected>2 to 5 years (70 pts)</option><option value="40">Under 2 years (40 pts)</option></select></label><label>Weight %<input id="w2" aria-label="Years operating weight" type="number" min="0" max="100" value="25" inputmode="numeric"></label><output id="c2"></output></div>
+<div class="row"><span class="qn">Other loans</span><label>Answer<select id="a3" aria-label="Other loans answer"><option value="100">None declared (100 pts)</option><option value="60" selected>Has loans (60 pts)</option></select></label><label>Weight %<input id="w3" aria-label="Other loans weight" type="number" min="0" max="100" value="30" inputmode="numeric"></label><output id="c3"></output></div>
+<div class="row"><span class="qn">Income threshold</span><label>Answer<select id="a4" aria-label="Income threshold answer"><option value="100" selected>Meets (100 pts)</option><option value="50">Below (50 pts)</option></select></label><label>Weight %<input id="w4" aria-label="Income threshold weight" type="number" min="0" max="100" value="25" inputmode="numeric"></label><output id="c4"></output></div>
+<div class="result" role="status" aria-live="polite"><b id="score">80.5</b><span id="status">Weights total 100%. Ready to publish.</span></div>
+</div>
+<div class="note-box"><h3>The weakness I would raise myself</h3><p>These answers are self-reported, and declaring a loan lowers the score, so there is a reason to under-report. Before the score informs lending, I would compare answers with payment and repayment history, flag mismatches for human review rather than auto-penalise, and test the weights against real outcomes. <span class="src p">My proposal</span></p></div></div></section>
+<section class="sec" id="decisions"><div class="wrap"><p class="eyebrow">07 &mdash; The hardest decisions</p><h2>Five calls where each option cost something.</h2><article class="dec reveal"><h3><span>1</span>Link two sources, or run two surveys?</h3><p class="opts"><b>Options</b>Two separate surveys &middot; One form the agent fills in &middot; <mark>One assessment with two answer owners</mark></p><div class="why"><div><b>Why</b><p>Two surveys fragment the merchant record. One agent form lets the agent speak for the merchant.</p></div><div><b>What it costs</b><p>More complex data model; an assessment can sit half complete.</p></div><div><b>What would change my mind</b><p>Visits and self-completion rarely overlap in practice.</p></div></div></article><article class="dec reveal"><h3><span>2</span>Where does consent sit, and what does "no" mean?</h3><p class="opts"><b>Options</b>Last, as drafted &middot; Score refusal as zero &middot; <mark>First, as a gate</mark></p><div class="why"><div><b>Why</b><p>People should know the use before sharing debt and income. Refusal is a choice, not a risk signal.</p></div><div><b>What it costs</b><p>Fewer completed assessments.</p></div><div><b>What would change my mind</b><p>Legal advises a different consent point or wording.</p></div></div></article><article class="dec reveal"><h3><span>3</span>How much scoring power should Risk get?</h3><p class="opts"><b>Options</b>Fixed rules in code &middot; Formula editor &middot; <mark>Points per answer, weight per question</mark></p><div class="why"><div><b>Why</b><p>Meets the need to adjust without code and stays explainable.</p></div><div><b>What it costs</b><p>Cannot express interactions between answers.</p></div><div><b>What would change my mind</b><p>Risk shows a rule it genuinely cannot express.</p></div></div></article><article class="dec reveal"><h3><span>4</span>Can a published survey be edited?</h3><p class="opts"><b>Options</b>Edit live &middot; <mark>Lock it and create a new version</mark></p><div class="why"><div><b>Why</b><p>A score must be reproducible from the questions and weights used at the time.</p></div><div><b>What it costs</b><p>Even a typo fix needs a version, and results span versions.</p></div><div><b>What would change my mind</b><p>A safe class of cosmetic edits can be defined.</p></div></div></article><article class="dec reveal"><h3><span>5</span>What happens to offline work that arrives late?</h3><p class="opts"><b>Options</b>Reject it &middot; Move it to the newest version &middot; <mark>Accept on its original version and flag it</mark></p><div class="why"><div><b>Why</b><p>The agent did the visit in good faith; moving answers between versions changes their meaning.</p></div><div><b>What it costs</b><p>Late data reaches teams and needs a visible flag. Assumes it was collected before closing.</p></div><div><b>What would change my mind</b><p>A version is withdrawn for a legal or safety reason: then block it.</p></div></div></article></div></section>
+<section class="sec" id="field"><div class="wrap"><p class="eyebrow">08 &mdash; Real-world situations</p><h2>The happy path is the easy part. This is what happens when the day goes wrong.</h2>
+<h3>"Saved" and "submitted" are different promises</h3>
+<ol class="states reveal"><li><b>Downloaded</b><span>Survey on device</span></li><li><b>Draft saved</b><span>On the phone only</span></li><li><b>Pending sync</b><span>Waiting for signal</span></li><li><b>Uploading</b><span>Failure returns to pending</span></li><li class="done"><b>Synced</b><span>Server has confirmed</span></li></ol>
+<h3>Edge-case explorer <span class="src p">My proposal</span></h3>
+<div class="filters" role="group" aria-label="Filter situations"><button type="button" aria-pressed="true" data-f="all">All</button><button type="button" aria-pressed="false" data-f="author">Authoring</button><button type="button" aria-pressed="false" data-f="merchant">Merchant</button><button type="button" aria-pressed="false" data-f="field">Field visit</button><button type="button" aria-pressed="false" data-f="sync">Offline sync</button></div><ul class="cases"><li data-c="author"><span>Authoring</span><b>Weights add up to 95%</b><p>Publish is blocked and the screen shows the 5% still to assign.</p></li><li data-c="author"><span>Authoring</span><b>A question used by a rule is deleted</b><p>The creator is warned and must fix the rule before publishing.</p></li><li data-c="author"><span>Authoring</span><b>Bangla text is missing</b><p>Publish is blocked; no silent fallback to English.</p></li><li data-c="author"><span>Authoring</span><b>Agent questions, but no agent route</b><p>Publish is blocked until a visit or follow-up route is chosen.</p></li><li data-c="merchant"><span>Merchant</span><b>Merchant declines consent</b><p>Questions stop. The decision is recorded. No score, not a zero. The linked visit closes with no photo or location.</p></li><li data-c="merchant"><span>Merchant</span><b>Switches language halfway</b><p>Entered answers stay.</p></li><li data-c="merchant"><span>Merchant</span><b>Busy-day sales lower than a normal day</b><p>Ask to confirm; do not assume it is wrong.</p></li><li data-c="merchant"><span>Merchant</span><b>Changes "Rented" to "Owned"</b><p>Rent is hidden and excluded from the submission.</p></li><li data-c="field"><span>Field visit</span><b>Merchant is not at the shop</b><p>Agent records the reason and reschedules; nothing is answered on the merchant's behalf.</p></li><li data-c="field"><span>Field visit</span><b>Camera or location is refused</b><p>Reason is recorded; the visit is saved and flagged for missing evidence.</p></li><li data-c="field"><span>Field visit</span><b>Agent is reassigned while offline</b><p>Completed work uploads under the original agent and is flagged.</p></li><li data-c="sync"><span>Offline sync</span><b>Signal drops mid-survey</b><p>Answers are already on the device. Status reads "Draft saved".</p></li><li data-c="sync"><span>Offline sync</span><b>Upload is retried several times</b><p>One submission ID, so only one response is created.</p></li><li data-c="sync"><span>Offline sync</span><b>Text uploads but the photo fails</b><p>Response shows "Photo pending", not complete.</p></li><li data-c="sync"><span>Offline sync</span><b>Phone restarts before syncing</b><p>The queue survives the restart.</p></li><li data-c="sync"><span>Offline sync</span><b>Phone storage is full</b><p>Agent is warned before starting a visit that needs a photo.</p></li></ul>
+<h3>At 200,000 merchants</h3>
+<p>Publishing should not make the creator wait. Assignments and notifications run as background jobs with visible sent and failed counts. Loans, income and photos need role-based access and an audit trail. <span class="src p">My proposal</span></p></div></section>
+<section class="sec" id="assumptions"><div class="wrap"><p class="eyebrow">09 &mdash; Where the brief is silent</p><h2>Each gap has a working answer, a consequence if wrong, and an owner.</h2><table class="tbl reveal"><thead><tr><th scope="col">Open question</th><th scope="col">My working assumption</th><th scope="col">If I am wrong</th><th scope="col">Confirm with</th></tr></thead><tbody><tr><td>What does "monthly income" mean?</td><td data-label="Assumption">Not decided for them; Risk must define it</td><td data-label="If wrong">Scores could compare unlike numbers</td><td data-label="Confirm with">Risk</td></tr><tr><td>Can a merchant answer more than once?</td><td data-label="Assumption">Set per survey; assessment is one per cycle</td><td data-label="If wrong">Duplicates or stale data</td><td data-label="Confirm with">Risk, Research</td></tr><tr><td>Can an agent help a merchant answer?</td><td data-label="Assumption">Yes, but never give consent for them</td><td data-label="If wrong">Answers or consent may not be valid</td><td data-label="Confirm with">Legal, Field Ops</td></tr><tr><td>Is the shelf photo mandatory?</td><td data-label="Assumption">Yes, with a recorded exception</td><td data-label="If wrong">Visits stall on device problems</td><td data-label="Confirm with">Risk, Field Ops</td></tr><tr><td>What language is the portal?</td><td data-label="Assumption">Survey content is bilingual; portal language to confirm</td><td data-label="If wrong">Creators struggle, or extra build effort</td><td data-label="Confirm with">Client</td></tr><tr><td>Who can publish and change scoring?</td><td data-label="Assumption">Publisher role publishes; only Risk edits scoring</td><td data-label="If wrong">Uncontrolled rule changes</td><td data-label="Confirm with">Client</td></tr><tr><td>What data and APIs exist?</td><td data-label="Assumption">Profile and payment data can be read by merchant ID</td><td data-label="If wrong">Prefill and targeting slip</td><td data-label="Confirm with">Engineering</td></tr><tr><td>What do employees report?</td><td data-label="Assumption">Territory conditions, monthly, unscored</td><td data-label="If wrong">Wrong template</td><td data-label="Confirm with">Field Ops</td></tr><tr><td>How are results used?</td><td data-label="Assumption">Structured export and API first; dashboard later</td><td data-label="If wrong">Teams still rebuild spreadsheets</td><td data-label="Confirm with">All teams</td></tr></tbody></table></div></section>
+<section class="sec" id="ai"><div class="wrap"><p class="eyebrow">10 &mdash; How I used AI</p><h2>AI sped up drafting and screen generation. It did not validate anything.</h2>
+<table class="tbl reveal"><thead><tr><th scope="col">Tool</th><th scope="col">Used for</th><th scope="col">How I directed or checked it</th></tr></thead><tbody>
+<tr><td>ChatGPT</td><td data-label="Used for">Reading the brief, drafting problem framing, screen and edge-case lists, Stitch prompts, case study copy</td><td data-label="Direction">Worked in stages: problem first, then screens, then prompts</td></tr>
+<tr><td>Google Stitch</td><td data-label="Used for">Generating and connecting the prototype screens</td><td data-label="Direction">Supplied an existing design system; one prompt per screen; told it not to invent features</td></tr>
+<tr><td>Claude</td><td data-label="Used for">Building this page and reviewing the draft for gaps</td><td data-label="Direction">Asked for a redesign when the first version read as generic</td></tr>
+</tbody></table>
+<div class="lessons reveal"><div><h3>Where AI output fell short</h3><p>Stitch produced the screens separately, so a second round of prompting was needed to connect them into one flow.</p></div><div><h3>What a Claude review caught</h3><p>The draft scoring example weighted "business tenure", but no question collected it. "Years operating" is now part of the questionnaire.</p></div><div><h3>What AI cannot supply</h3><p>User research, system constraints and risk calibration. Those stay open until real people and data answer them.</p></div></div></div></section>
+<section class="sec" id="measure"><div class="wrap"><p class="eyebrow">11 &mdash; Success and rollout</p><h2>One headline measure, with guardrails so speed does not buy bad data.</h2>
+<div class="metric reveal"><div class="north"><span>North Star</span><b>Median time from approved brief to first usable, validated response</b></div>
+<div class="inputs"><div><h3>Speed</h3><p>Time to publish; time to first response</p></div><div><h3>Independence</h3><p>Surveys published with no engineering help</p></div><div><h3>Reach</h3><p>Delivery and completion rates</p></div><div><h3>Reliability</h3><p>Offline sync success; photo upload success</p></div></div>
+<p class="guard"><strong>Guardrails:</strong> valid response rate, duplicate rate, consent refusal rate, completion time. No targets until a baseline is measured. <span class="src p">My proposal</span></p></div>
+<h3>Rollout with exit gates</h3>
+<ol class="road reveal"><li><span>Before build</span><b>Discover</b><p>Interview creators, shadow visits, check data and consent wording.</p><em>Gate: top assumptions answered</em></li><li><span>Pilot</span><b>One survey, a few territories</b><p>Risk publishes unaided; agents collect offline.</p><em>Gate: no lost or duplicate responses</em></li><li><span>Scale</span><b>All teams and merchants</b><p>Roll out in waves; add employee check-ins.</p><em>Gate: guardrails hold at volume</em></li><li><span>Later</span><b>Operations and insight</b><p>Templates, monitoring, reporting, then risk-model integration.</p><em>Gate: data proven trustworthy</em></li></ol></div></section>
+<section class="sec" id="prototype"><div class="wrap"><p class="eyebrow">12 &mdash; The prototype</p><h2>See the path from a blank survey to a published one.</h2>
+<div class="proto reveal"><p><strong>Suggested walkthrough:</strong> create a merchant assessment, assign question owners, add the rent rule, add Bangla text, set weights, then publish.</p>
+<p><a class="btn" href="intelligent-machines/stitch_bkash_design_system_replicator/01._survey_dashboard/code.html" target="_blank" rel="noopener">Open the prototype &#8599;</a></p>
+<p class="small">A Google Stitch simulation. There is no backend, stored data or real offline sync.</p></div></div></section>
+</main>
+<footer><div class="wrap">
+<p class="big">A survey is only useful if someone can trust the answer and act on it. That is what I designed for.</p>
+<div class="links"><a href="work.html">&larr; Back to all case studies</a><a href="index.html">Akash Poddar</a><a href="index.html#contact">Get in touch</a></div>
+<p class="fine">Akash Poddar &middot; Product Manager &middot; Dhaka, Bangladesh. Concept work for a fictional client; figures describing the client come from the assessment scenario.</p>
+</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+function calc(){
+  const ok=$('consent').checked;let total=0,score=0;
+  for(let i=1;i<=4;i++){
+    const w=Number($('w'+i).value)||0,c=w*Number($('a'+i).value)/100;
+    total+=w;score+=c;$('a'+i).disabled=!ok;$('w'+i).disabled=!ok;$('c'+i).textContent=ok?+c.toFixed(1):'-';
+  }
+  const bad=[1,2,3,4].some(i=>{const v=Number($('w'+i).value);return v<0||v>100;});
+  const valid=total===100&&!bad;
+  $('score').textContent=ok&&valid?+score.toFixed(1):'--';
+  $('status').textContent=!ok?'No consent: no assessment and no score. This is not a zero.':valid?'Weights total 100%. Ready to publish.':'Weights total '+total+'%. Each must be 0 to 100 and together 100% before publishing.';
+}
+document.querySelector('.sim').addEventListener('input',calc);calc();
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.cases li').forEach(li=>li.hidden=b.dataset.f!=='all'&&li.dataset.c!==b.dataset.f);
+}));
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}}),{rootMargin:'0px 0px -30px 0px'});
+  document.querySelectorAll('.reveal').forEach(r=>io.observe(r));
+  const bar=document.querySelector('.toc');
+  const spy=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;document.querySelectorAll('.toc-item').forEach(a=>{const on=a.hash==='#'+e.target.id;a.classList.toggle('active',on);if(on){a.setAttribute('aria-current','location');bar.scrollTo({left:a.offsetLeft-bar.clientWidth/2+a.offsetWidth/2});}else a.removeAttribute('aria-current');});}),{rootMargin:'-110px 0px -75% 0px'});
+  document.querySelectorAll('.sec').forEach(s=>spy.observe(s));
+}else document.querySelectorAll('.reveal').forEach(r=>r.classList.add('visible'));
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-62DWPTYD6F');
+addEventListener('load',()=>setTimeout(()=>{const s=document.createElement('script');s.src='https://www.googletagmanager.com/gtag/js?id=G-62DWPTYD6F';s.async=true;document.head.appendChild(s);},1500));
+</script>
+</body>
+</html>

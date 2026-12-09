@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>18. Field Agent App — Offline Collection &amp; Sync — bKash</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bkash-pink': '#E2136E',
+        'bkash-magenta': '#D12053',
+        'bkash-crimson': '#9E1638',
+        'bkash-charcoal': '#231F20',
+        'bkash-slate': '#808285',
+        'success': '#008A3E',
+        'on-success': '#070707',
+        'success-container': '#E6F5EC',
+        'on-success-container': '#003919',
+        'error': '#D32F2F',
+        'on-error': '#FFFFFF',
+        'error-container': '#FDECEA',
+        'on-error-container': '#690005',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#5A2E00',
+        'info': '#0284C7',
+        'on-info': '#131313',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#00354F',
+        'light-primary': '#E2136E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FCE8F1',
+        'light-on-primary-container': '#8F0042',
+        'light-secondary': '#D12053',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEBF0',
+        'light-on-secondary-container': '#66002D',
+        'light-background': '#F5F5F5',
+        'light-on-background': '#212121',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#212121',
+        'light-surface-variant': '#F9F9FB',
+        'light-on-surface-variant': '#616161',
+        'light-outline': '#E0E0E0',
+        'light-outline-variant': '#EEEEEE',
+        'light-disabled': '#E5E5E5',
+        'light-on-disabled': '#666666',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        '0': '0px',
+        '1': '4px',
+        '2': '8px',
+        '3': '12px',
+        '4': '16px',
+        '5': '20px',
+        '6': '24px',
+        '8': '32px',
+        '10': '40px',
+        '12': '48px',
+        'screen-x': '16px',
+        'card-pad': '16px',
+        'section-gap': '12px',
+      },
+      fontFamily: {
+        'display': ['"Roboto"', 'sans-serif'],
+        'headline': ['"Roboto"', 'sans-serif'],
+        'title': ['"Roboto"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Roboto"', 'sans-serif'],
+        'caption': ['"Roboto"', 'sans-serif'],
+        'mono': ['"Roboto Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'caption': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'bangla-title': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'bangla-body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '100ms',
+        'balance-reveal': '220ms',
+        'sheet-enter': '250ms',
+        'sheet-exit': '150ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'balance-reveal': '0ms',
+        'sheet-enter': '0ms',
+        'sheet-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'balance-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&amp;family=Roboto+Mono:wght@400;500;600&amp;family=Roboto:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="w-full max-w-[390px] bg-light-background min-h-[884px] flex flex-col shadow-sm" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- bKash Field Agent Header -->
+    <header class="bg-light-primary text-light-on-primary px-4 h-14 flex items-center justify-between sticky top-0 z-20">
+      <div class="flex items-center gap-2.5">
+        <a href="../17._field_agent_app_merchant_visit_assisted_collection/code.html" aria-label="Back to Visit" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-light-secondary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <span class="font-headline text-title-md">Offline &amp; Sync Queue</span>
+      </div>
+      <button type="button" id="net-toggle-btn" onclick="toggleNetwork()" class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container text-label-sm font-semibold inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]" id="net-icon" aria-hidden="true">wifi_off</span>
+        <span id="net-label">Offline</span>
+      </button>
+    </header>
+
+    <main class="flex-1 p-4 flex flex-col gap-4">
+      <!-- Local vs Server Distinction Banner -->
+      <section class="p-3.5 rounded bg-info-container text-on-info-container text-body-md flex items-start gap-2.5">
+        <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">cloud_off</span>
+        <div>
+          <p class="font-semibold">Local Device Storage Active</p>
+          <p class="text-label-sm">Items marked <strong>Draft Saved</strong> or <strong>Pending Sync</strong> are stored safely on this device only. Only <strong>Synced</strong> items are server-confirmed.</p>
+        </div>
+      </section>
+
+      <!-- Survey Package Availability (Not Downloaded / Available Offline) -->
+      <section class="bg-light-surface rounded-md border border-light-outline-variant p-4 shadow-sm flex flex-col gap-2.5">
+        <h2 class="font-headline text-title-md text-light-on-surface">Offline Survey Packages</h2>
+        <div class="p-3 rounded border border-light-outline-variant flex items-center justify-between">
+          <div>
+            <p class="text-label-lg text-light-on-surface">Merchant Financing (Q4)</p>
+            <p class="font-mono text-caption text-light-on-surface-variant">Version v1.0 • 16 Questions</p>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container text-caption font-semibold">Available Offline</span>
+        </div>
+        <div class="p-3 rounded border border-light-outline-variant flex items-center justify-between">
+          <div>
+            <p class="text-label-lg text-light-on-surface">FMCG Seasonal Audit</p>
+            <p class="font-mono text-caption text-light-on-surface-variant">Version v1.2 • 10 Questions</p>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-light-surface-variant border border-light-outline text-light-on-surface-variant text-caption font-semibold">Not Downloaded</span>
+        </div>
+      </section>
+
+      <!-- Submission & Photo Upload Queue (All remaining 5 states) -->
+      <section class="bg-light-surface rounded-md border border-light-outline-variant p-4 shadow-sm flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-headline text-title-md text-light-on-surface">Submission Queue (5)</h2>
+          <button type="button" onclick="retrySync()" class="h-8 px-3 rounded bg-light-primary text-light-on-primary text-label-sm font-semibold inline-flex items-center gap-1 shrink-0 hover:bg-light-secondary">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">refresh</span>
+            <span>Retry Sync</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-2.5 text-body-md">
+          <!-- 1. Pending Sync + Photo Queue -->
+          <div id="visit-bismillah" class="p-3 rounded border border-light-outline-variant flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-light-on-surface">Bismillah Enterprise</span>
+              <span id="bismillah-badge" class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container text-caption font-semibold">Pending Sync</span>
+            </div>
+            <p class="font-mono text-caption text-light-on-surface-variant">Survey v1.0 • Local Only (Not on Server)</p>
+            <div class="flex items-center justify-between text-caption pt-1 border-t border-light-outline-variant">
+              <span class="text-light-on-surface-variant">Photo: merchant_shop_shelf.jpg</span>
+              <span id="photo-badge" class="text-on-warning-container font-semibold">Queued (1.4 MB)</span>
+            </div>
+          </div>
+
+          <!-- 2. Draft Saved -->
+          <div class="p-3 rounded border border-light-outline-variant flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-light-on-surface">Mayer Doa Pharmacy</span>
+              <span class="px-2 py-0.5 rounded-full bg-light-surface-variant border border-light-outline text-light-on-surface text-caption font-semibold">Draft Saved</span>
+            </div>
+            <p class="font-mono text-caption text-light-on-surface-variant">Survey v1.0 • 11/16 answered • Local Only</p>
+          </div>
+
+          <!-- 3. Syncing -->
+          <div class="p-3 rounded border border-light-outline-variant flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-light-on-surface">Dhaka Telecom Point</span>
+              <span class="px-2 py-0.5 rounded-full bg-info-container text-on-info-container text-caption font-semibold">Syncing</span>
+            </div>
+            <p class="font-mono text-caption text-light-on-surface-variant">Survey v1.0 • Uploading payload...</p>
+          </div>
+
+          <!-- 4. Failed -->
+          <div id="visit-failed" class="p-3 rounded border border-error bg-error-container/30 flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-light-on-surface">Green Bangla Store</span>
+              <span id="failed-badge" class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-caption font-semibold">Failed</span>
+            </div>
+            <p class="text-caption text-on-error-container">Network timeout during photo upload. Tap Retry Sync.</p>
+          </div>
+
+          <!-- 5. Synced (Server-Confirmed) -->
+          <div class="p-3 rounded border border-light-outline-variant flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-light-on-surface">Al-Madina General Store</span>
+              <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-caption font-semibold">Synced</span>
+            </div>
+            <p class="font-mono text-caption text-light-on-surface-variant">Survey v1.0 • Server Confirmed 10:42 AM</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    let isOnline = false;
+    function toggleNetwork() {
+      isOnline = !isOnline;
+      const btn = document.getElementById('net-toggle-btn');
+      const icon = document.getElementById('net-icon');
+      const label = document.getElementById('net-label');
+      if (isOnline) {
+        btn.className = 'px-2.5 py-1 rounded-full bg-success-container text-on-success-container text-label-sm font-semibold inline-flex items-center gap-1';
+        icon.textContent = 'wifi';
+        label.textContent = 'Online';
+      } else {
+        btn.className = 'px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container text-label-sm font-semibold inline-flex items-center gap-1';
+        icon.textContent = 'wifi_off';
+        label.textContent = 'Offline';
+      }
+    }
+    function retrySync() {
+      if (!isOnline) toggleNetwork();
+      const bBadge = document.getElementById('bismillah-badge');
+      const pBadge = document.getElementById('photo-badge');
+      const fBadge = document.getElementById('failed-badge');
+      bBadge.className = 'px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-caption font-semibold';
+      bBadge.textContent = 'Synced';
+      pBadge.className = 'text-on-success-container font-semibold';
+      pBadge.textContent = 'Uploaded';
+      fBadge.className = 'px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-caption font-semibold';
+      fBadge.textContent = 'Synced';
+    }
+  </script>
+
+
+</body></html>
